@@ -6,6 +6,12 @@
 - [ ] Tỷ lệ in đúng ghi trên tiêu đề hình
 - [ ] Ghi chú không đè hình, không bị lẹm khung nhìn
 - [ ] Page Setup đúng khổ, CTB, CenterPlot; đã in thử và xem PNG
+- [ ] Số hiệu thép không trùng, khớp bảng
+- [ ] Tổng kg có công thức, 2 số lẻ
+- [ ] Tiết diện + thép đúng hồ sơ tính
+- [ ] Định vị theo trục
+- [ ] Ghi chú vật liệu theo hồ sơ kết cấu
+- [ ] Mặt cắt cấu kiện có ký hiệu khớp mặt bằng
 - [ ] Ống tràn, xả
 - [ ] Cao độ đáy, nắp
 - [ ] Chống thấm

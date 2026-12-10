@@ -6,6 +6,12 @@
 - [ ] Tỷ lệ in đúng ghi trên tiêu đề hình
 - [ ] Ghi chú không đè hình, không bị lẹm khung nhìn
 - [ ] Page Setup đúng khổ, CTB, CenterPlot; đã in thử và xem PNG
+- [ ] Trục, cao độ khớp giữa mặt bằng – mặt đứng – mặt cắt
+- [ ] Ký hiệu mặt cắt trên mặt bằng khớp tên hình cắt
+- [ ] Hatch đúng vật liệu, có chú thích cấu tạo
+- [ ] Nét cắt/nét thấy phân biệt rõ khi in
+- [ ] Kích thước 3 tầng ngoài mặt bằng, khép kín
+- [ ] Tên phòng, diện tích, ký hiệu hướng mở cửa
 - [ ] Số bậc × cao bậc = cao tầng
 - [ ] Khoảng thông thủy đầu
 - [ ] Cao lan can ghi rõ

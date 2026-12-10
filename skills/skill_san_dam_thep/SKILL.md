@@ -34,11 +34,36 @@ Ngày viết: 10/12/2026. Ngành: Kết cấu. Trạng thái: **khung quy trình
 | 3 | Mặt cắt dầm | 1/20 | KC-MATCAT |
 | 4 | Bảng thống kê thép (kg) Excel | — | KC-BANG |
 
+## 3b. Yêu cầu thể hiện bản vẽ kỹ thuật — nhóm Kết cấu
+
+### Nét
+- Nét cắt (vật bị mặt cắt đi qua): liền đậm — layer cắt riêng, nét in đậm nhất.
+- Nét thấy (vật phía sau mặt cắt / hình chiếu): liền mảnh.
+- Nét khuất: `HIDDEN`/`DASHED`; nét trục, tâm: `CENTER`/`DASHDOT`; nét ngắt: zig-zag tay ở chỗ cắt ngắn.
+- Mỗi loại nét một layer; độ dày nét in lấy theo file CTB của dự án (không gán cứng trên đối tượng).
+- Cốt thép: nét đậm (thanh dọc), đai mảnh hơn; bê tông bao: nét mảnh; trục định vị `CENTER`.
+
+### Hatch vật liệu
+- Mặt cắt BTCT: thường để trắng khi thể hiện cốt thép (chỉ viền) hoặc `ANSI31`+`AR-CONC` nhạt theo mẫu; bê tông lót: `AR-CONC`; đất: `EARTH`; cát: `AR-SAND`.
+
+### Ký hiệu bắt buộc
+- Số hiệu thép (vòng tròn/khung có số), trục, cao độ, ký hiệu mặt cắt, ký hiệu cấu kiện (C1, D1, S1…), ký hiệu nối/neo.
+
+### Chú thích, bảng bắt buộc
+- Bảng thống kê cốt thép (số hiệu, hình dạng, Ø, chiều dài cắt, số thanh, tổng kg — Excel công thức)
+- Ghi chú vật liệu (cấp bê tông, nhóm thép), lớp bảo vệ: LẤY TỪ HỒ SƠ KẾT CẤU
+- Tên hình + tỷ lệ
+
+### Kích thước
+- Định vị cấu kiện theo trục; tiết diện b x h; khoảng cách thép @; chiều dài neo/nối theo thiết kế; cao độ đáy/đỉnh.
+
+Tên mẫu hatch/nét là mẫu có sẵn trong AutoCAD; tỷ lệ hatch chỉnh theo tỷ lệ in. Dự án/bản mẫu có quy ước riêng thì theo bản mẫu.
+
 ## 4. Dàn trang
 - Mỗi tầng 1–2 tờ.
 - Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
 - Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
-- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+- Khung tên: để trống vùng khung tên theo khổ giấy; người dùng tự chèn khung tên của mình sau (không tự vẽ khung, không hỏi chặn việc vẽ).
 - **Khi vẽ ngầm bằng accoreconsole (đã chạy thử 10/12/2026):** không có ActiveX nên mọi lệnh `vla-*` (gán Page Setup, AddPViewport…) KHÔNG có tác dụng. Dùng lệnh thuần: `LAYOUT _N`, `MVIEW`, `MSPACE` + `CVPORT` + `ZOOM _C <tâm> <1/25xp>`.
 - In Layout ngầm bằng `-PLOT` chi tiết, mỗi câu trả lời 1 dòng trong .scr, đúng thứ tự: `Y` · tên layout · `DWG To PDF.pc3` · khổ giấy · `M` · `L` · `N` · `L` · `1:1` · `0,0` (layout KHÔNG có tùy chọn Center) · `Y` · `monochrome.ctb` · `Y` · `N` · `N` · `N` · đường dẫn pdf · `Y` (lưu page setup) · `Y`.
 - Chữ có dấu trong .scr: mã hóa `\U+XXXX`, lưu .scr dạng ASCII. Chạy accoreconsole có giới hạn thời gian (WaitForExit) để không treo khi script sai câu trả lời.

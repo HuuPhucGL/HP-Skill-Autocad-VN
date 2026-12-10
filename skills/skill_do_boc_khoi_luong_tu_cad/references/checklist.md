@@ -6,6 +6,12 @@
 - [ ] Tỷ lệ in đúng ghi trên tiêu đề hình
 - [ ] Ghi chú không đè hình, không bị lẹm khung nhìn
 - [ ] Page Setup đúng khổ, CTB, CenterPlot; đã in thử và xem PNG
+- [ ] Chú giải đủ ký hiệu
+- [ ] Bán kính cẩu ghi theo thông số
+- [ ] Sửa đổi có căn cứ
+- [ ] Khối lượng có diễn giải + phần trừ
+- [ ] Đơn vị, 2 số lẻ
+- [ ] File gốc không bị sửa
 - [ ] Đơn vị m, m², m³, kg
 - [ ] 2 số lẻ
 - [ ] Phần trừ ghi rõ

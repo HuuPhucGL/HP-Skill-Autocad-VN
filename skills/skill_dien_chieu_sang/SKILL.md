@@ -35,11 +35,37 @@ Ngày viết: 10/12/2026. Ngành: Cơ điện (MEP). Trạng thái: **khung quy 
 | 3 | Sơ đồ nguyên lý tủ | — | D-SODO |
 | 4 | Bảng ký hiệu, vật tư | — | D-BANG |
 
+## 3b. Yêu cầu thể hiện bản vẽ kỹ thuật — nhóm Cơ điện – điện – lạnh – năng lượng
+
+### Nét
+- Nét cắt (vật bị mặt cắt đi qua): liền đậm — layer cắt riêng, nét in đậm nhất.
+- Nét thấy (vật phía sau mặt cắt / hình chiếu): liền mảnh.
+- Nét khuất: `HIDDEN`/`DASHED`; nét trục, tâm: `CENTER`/`DASHDOT`; nét ngắt: zig-zag tay ở chỗ cắt ngắn.
+- Mỗi loại nét một layer; độ dày nét in lấy theo file CTB của dự án (không gán cứng trên đối tượng).
+- Nền kiến trúc: màu xám/nét mảnh; tuyến dây/ống: nét đậm, mỗi hệ một layer + màu; ống chìm/ngầm: nét khuất.
+
+### Hatch vật liệu
+- Hạn chế hatch; dùng cho phòng kỹ thuật, vùng thiết bị, rãnh cáp; mặt cắt rãnh/hố: đất `EARTH`, BTCT `ANSI31`+`AR-CONC`, cát `AR-SAND`.
+
+### Ký hiệu bắt buộc
+- Ký hiệu thiết bị theo bảng ký hiệu dự án (block có thuộc tính), ghi mạch/lộ, đường kính ống/tiết diện dây, hướng dòng chảy/độ dốc, cao độ lắp, số hiệu tủ/van.
+
+### Chú thích, bảng bắt buộc
+- Bảng ký hiệu trên mỗi tờ hoặc tờ riêng
+- Sơ đồ nguyên lý khớp mặt bằng
+- Bảng vật tư/phụ tải (Excel công thức)
+- Ghi chú căn cứ thiết kế, mục do kỹ sư xác định
+
+### Kích thước
+- Định vị thiết bị theo tường/trục; cao độ lắp đặt; chiều dài tuyến; đường kính/tiết diện ghi trên từng đoạn.
+
+Tên mẫu hatch/nét là mẫu có sẵn trong AutoCAD; tỷ lệ hatch chỉnh theo tỷ lệ in. Dự án/bản mẫu có quy ước riêng thì theo bản mẫu.
+
 ## 4. Dàn trang
 - Mặt bằng 1/50–1/100 mỗi tầng 1 tờ; sơ đồ nguyên lý tờ riêng; nền kiến trúc xám.
 - Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
 - Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
-- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+- Khung tên: để trống vùng khung tên theo khổ giấy; người dùng tự chèn khung tên của mình sau (không tự vẽ khung, không hỏi chặn việc vẽ).
 - **Khi vẽ ngầm bằng accoreconsole (đã chạy thử 10/12/2026):** không có ActiveX nên mọi lệnh `vla-*` (gán Page Setup, AddPViewport…) KHÔNG có tác dụng. Dùng lệnh thuần: `LAYOUT _N`, `MVIEW`, `MSPACE` + `CVPORT` + `ZOOM _C <tâm> <1/25xp>`.
 - In Layout ngầm bằng `-PLOT` chi tiết, mỗi câu trả lời 1 dòng trong .scr, đúng thứ tự: `Y` · tên layout · `DWG To PDF.pc3` · khổ giấy · `M` · `L` · `N` · `L` · `1:1` · `0,0` (layout KHÔNG có tùy chọn Center) · `Y` · `monochrome.ctb` · `Y` · `N` · `N` · `N` · đường dẫn pdf · `Y` (lưu page setup) · `Y`.
 - Chữ có dấu trong .scr: mã hóa `\U+XXXX`, lưu .scr dạng ASCII. Chạy accoreconsole có giới hạn thời gian (WaitForExit) để không treo khi script sai câu trả lời.

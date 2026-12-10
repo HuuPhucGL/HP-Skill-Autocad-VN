@@ -37,11 +37,37 @@ Ngày viết: 10/12/2026. Ngành: Cảnh quan. Trạng thái: **khung quy trình
 Lưu ý kỹ thuật:
 - Đếm bằng LISP theo tên block; diện tích thảm lấy từ hatch, làm tròn 2 số lẻ.
 
+## 3b. Yêu cầu thể hiện bản vẽ kỹ thuật — nhóm Cảnh quan
+
+### Nét
+- Nét cắt (vật bị mặt cắt đi qua): liền đậm — layer cắt riêng, nét in đậm nhất.
+- Nét thấy (vật phía sau mặt cắt / hình chiếu): liền mảnh.
+- Nét khuất: `HIDDEN`/`DASHED`; nét trục, tâm: `CENTER`/`DASHDOT`; nét ngắt: zig-zag tay ở chỗ cắt ngắn.
+- Mỗi loại nét một layer; độ dày nét in lấy theo file CTB của dự án (không gán cứng trên đối tượng).
+- Ranh đất: nét `PHANTOM`; công trình ngầm/ống: nét khuất.
+
+### Hatch vật liệu
+- Sân lát: lưới theo khổ viên; cỏ: `GRASS`; sỏi/đá rải: `GRAVEL`; nước: hatch nét ngang mảnh hoặc solid nhạt theo mẫu.
+- Mặt cắt: đất `EARTH`, BTCT `ANSI31`+`AR-CONC`, cát/vữa `AR-SAND`, chống thấm: nét đậm riêng.
+
+### Ký hiệu bắt buộc
+- Ký hiệu cây theo từng loại (block có thuộc tính), cao độ hoàn thiện từng vùng + mũi tên dốc %, hướng Bắc, ký hiệu mặt cắt, vị trí hố thu/van/béc.
+
+### Chú thích, bảng bắt buộc
+- Bảng thống kê cây/vật tư đếm tự động
+- Chú thích vật liệu lát, cấu tạo mặt cắt
+- Tên hình + tỷ lệ
+
+### Kích thước
+- Định vị bồn cây, lối đi theo ranh/công trình; bán kính cong; cao độ + độ dốc %.
+
+Tên mẫu hatch/nét là mẫu có sẵn trong AutoCAD; tỷ lệ hatch chỉnh theo tỷ lệ in. Dự án/bản mẫu có quy ước riêng thì theo bản mẫu.
+
 ## 4. Dàn trang
 - Mặt bằng 1/100 + bảng thống kê cùng tờ nếu đủ chỗ.
 - Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
 - Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
-- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+- Khung tên: để trống vùng khung tên theo khổ giấy; người dùng tự chèn khung tên của mình sau (không tự vẽ khung, không hỏi chặn việc vẽ).
 - **Khi vẽ ngầm bằng accoreconsole (đã chạy thử 10/12/2026):** không có ActiveX nên mọi lệnh `vla-*` (gán Page Setup, AddPViewport…) KHÔNG có tác dụng. Dùng lệnh thuần: `LAYOUT _N`, `MVIEW`, `MSPACE` + `CVPORT` + `ZOOM _C <tâm> <1/25xp>`.
 - In Layout ngầm bằng `-PLOT` chi tiết, mỗi câu trả lời 1 dòng trong .scr, đúng thứ tự: `Y` · tên layout · `DWG To PDF.pc3` · khổ giấy · `M` · `L` · `N` · `L` · `1:1` · `0,0` (layout KHÔNG có tùy chọn Center) · `Y` · `monochrome.ctb` · `Y` · `N` · `N` · `N` · đường dẫn pdf · `Y` (lưu page setup) · `Y`.
 - Chữ có dấu trong .scr: mã hóa `\U+XXXX`, lưu .scr dạng ASCII. Chạy accoreconsole có giới hạn thời gian (WaitForExit) để không treo khi script sai câu trả lời.

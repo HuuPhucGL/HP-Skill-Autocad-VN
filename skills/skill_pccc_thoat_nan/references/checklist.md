@@ -6,6 +6,12 @@
 - [ ] Tỷ lệ in đúng ghi trên tiêu đề hình
 - [ ] Ghi chú không đè hình, không bị lẹm khung nhìn
 - [ ] Page Setup đúng khổ, CTB, CenterPlot; đã in thử và xem PNG
+- [ ] Mọi thiết bị thuộc 1 zone/hệ
+- [ ] Sơ đồ khớp mặt bằng
+- [ ] Không ngõ cụt thoát nạn
+- [ ] Ghi căn cứ phương án đã duyệt
+- [ ] Ký hiệu có trong bảng
+- [ ] Đường kính ống ghi đủ
 - [ ] Không ngõ cụt
 - [ ] Đèn exit trên mọi cửa thoát
 - [ ] Ghi căn cứ phương án

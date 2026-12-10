@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.4 (10/12/2026)
+
+- **Rà chuẩn xuất bản vẽ kỹ thuật cho 65 skill** (`tools/do_chuan_skill.py`, 12 tiêu chí): thêm mục 3b
+  "Yêu cầu thể hiện bản vẽ kỹ thuật" theo 10 nhóm ngành (nét, hatch vật liệu, ký hiệu bắt buộc, chú thích/bảng,
+  kích thước); checklist mỗi skill ≥ 12 mục; khung tên để người dùng tự chèn; `skill_shop_nhom_kinh` có checklist.
+
 ## 1.0.0-hp.3 (10/12/2026)
 
 - **Thêm 64 skill ngành** (nội thất, cảnh quan, hạ tầng, thủy lợi, quy hoạch, địa chính, cơ khí, công nghiệp,

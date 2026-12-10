@@ -1,6 +1,6 @@
 {
   "name": "hp-skill-autocad-vn",
-  "version": "1.0.0-hp.3",
+  "version": "1.0.0-hp.4",
   "description": "Bo skill dung ho so ban ve nha o Viet Nam, mac dinh theo quy dinh rieng cua Nguyen Huu Phuc: kien truc, boc tach phan tho, soat ban ve, xuat DWG. Giay phep Apache-2.0, xem NOTICE.",
   "author": {
     "name": "Nguyen Huu Phuc"

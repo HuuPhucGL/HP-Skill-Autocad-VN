@@ -33,11 +33,38 @@ Ngày viết: 10/12/2026. Ngành: Hạ tầng giao thông. Trạng thái: **khun
 | 2 | Chi tiết mố/tường đầu, bản mặt cầu, gối | 1/50 | CAU-CHITIET |
 | 3 | Bố trí cốt thép từng cấu kiện + bảng thống kê thép | 1/25 | CAU-THEP |
 
+## 3b. Yêu cầu thể hiện bản vẽ kỹ thuật — nhóm Hạ tầng – giao thông – thủy lợi – cấp thoát nước đô thị
+
+### Nét
+- Nét cắt (vật bị mặt cắt đi qua): liền đậm — layer cắt riêng, nét in đậm nhất.
+- Nét thấy (vật phía sau mặt cắt / hình chiếu): liền mảnh.
+- Nét khuất: `HIDDEN`/`DASHED`; nét trục, tâm: `CENTER`/`DASHDOT`; nét ngắt: zig-zag tay ở chỗ cắt ngắn.
+- Mỗi loại nét một layer; độ dày nét in lấy theo file CTB của dự án (không gán cứng trên đối tượng).
+- Tim tuyến: `CENTER`; đường tự nhiên trên trắc dọc: nét mảnh; đường thiết kế: nét đậm; công trình hiện hữu: nét khuất.
+
+### Hatch vật liệu
+- Kết cấu áo đường/lớp vật liệu: mỗi lớp một mẫu khác nhau + chú thích; BTCT `ANSI31`+`AR-CONC`; đất đắp/đào: `EARTH` hoặc theo mẫu dự án.
+- Trắc ngang: tô vùng đào/đắp bằng 2 mẫu khác nhau, ghi diện tích.
+
+### Ký hiệu bắt buộc
+- Cọc + lý trình (Km+m), đỉnh cong (Đ1…) + bảng yếu tố cong, hướng dòng chảy, số hiệu hố ga/van/công trình, mốc cao độ, hướng Bắc.
+
+### Chú thích, bảng bắt buộc
+- Bảng số liệu dưới trắc dọc (tên cọc, khoảng cách, cao độ TN/TK, độ dốc)
+- Bảng thống kê vật tư/công trình
+- Ghi chú hệ cao độ, hệ tọa độ dùng
+- Tên hình + tỷ lệ (ngang/đứng)
+
+### Kích thước
+- Trắc dọc ghi 2 tỷ lệ (ngang/đứng); bề rộng mặt cắt ngang từng bộ phận + dốc ngang %; độ dốc dọc % từng đoạn; đường kính/độ dốc cống.
+
+Tên mẫu hatch/nét là mẫu có sẵn trong AutoCAD; tỷ lệ hatch chỉnh theo tỷ lệ in. Dự án/bản mẫu có quy ước riêng thì theo bản mẫu.
+
 ## 4. Dàn trang
 - Tờ bố trí chung riêng; mỗi cấu kiện 1 tờ thép.
 - Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
 - Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
-- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+- Khung tên: để trống vùng khung tên theo khổ giấy; người dùng tự chèn khung tên của mình sau (không tự vẽ khung, không hỏi chặn việc vẽ).
 - **Khi vẽ ngầm bằng accoreconsole (đã chạy thử 10/12/2026):** không có ActiveX nên mọi lệnh `vla-*` (gán Page Setup, AddPViewport…) KHÔNG có tác dụng. Dùng lệnh thuần: `LAYOUT _N`, `MVIEW`, `MSPACE` + `CVPORT` + `ZOOM _C <tâm> <1/25xp>`.
 - In Layout ngầm bằng `-PLOT` chi tiết, mỗi câu trả lời 1 dòng trong .scr, đúng thứ tự: `Y` · tên layout · `DWG To PDF.pc3` · khổ giấy · `M` · `L` · `N` · `L` · `1:1` · `0,0` (layout KHÔNG có tùy chọn Center) · `Y` · `monochrome.ctb` · `Y` · `N` · `N` · `N` · đường dẫn pdf · `Y` (lưu page setup) · `Y`.
 - Chữ có dấu trong .scr: mã hóa `\U+XXXX`, lưu .scr dạng ASCII. Chạy accoreconsole có giới hạn thời gian (WaitForExit) để không treo khi script sai câu trả lời.

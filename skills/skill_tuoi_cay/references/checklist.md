@@ -6,6 +6,12 @@
 - [ ] Tỷ lệ in đúng ghi trên tiêu đề hình
 - [ ] Ghi chú không đè hình, không bị lẹm khung nhìn
 - [ ] Page Setup đúng khổ, CTB, CenterPlot; đã in thử và xem PNG
+- [ ] Cao độ + hướng dốc mọi vùng
+- [ ] Bảng cây khớp số block
+- [ ] Hatch vật liệu có chú thích
+- [ ] Định vị đủ để thi công
+- [ ] Ký hiệu hướng Bắc
+- [ ] Mặt cắt khớp mặt bằng
 - [ ] Mỗi khu 1 van
 - [ ] Đường kính ống ghi đủ
 - [ ] Phủ tưới không sót
