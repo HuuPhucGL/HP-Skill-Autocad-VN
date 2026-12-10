@@ -46,10 +46,19 @@ Số liệu dưới đây là **thống kê thực tế từ bộ mẫu**, khôn
 - **KC**: ghi chú chung + bảng vật liệu → mặt bằng móng, định vị cọc/móng → mặt bằng bố trí dầm sàn từng tầng → triển khai dầm (mặt đứng dầm + dãy mặt cắt MC 1-1, 2-2... bên dưới) → cột (mặt đứng thép cột + mặt cắt) → thang → **bảng thống kê thép** (số hiệu, hình dạng, Ø, dài, số lượng, tổng dài, khối lượng) mỗi cấu kiện, tổng hợp cuối.
 - **Nước**: ghi chú chung + bảng ống (đường kính, vật liệu) → bảng ký hiệu (hoạt ký hiệu) → mặt bằng cấp thoát từng tầng → mặt bằng WC 1/50 tách cấp / thoát xí / thoát rửa → sơ đồ không gian (trục đứng) → bể tự hoại (mặt bằng, mặt cắt, thép nắp) → bảng thống kê vật tư.
 - **Điện / PCCC**: ghi chú, bảng ký hiệu thiết bị (đèn, quạt trần, ổ cắm, đầu báo khói, đèn thoát nạn) → mặt bằng chiếu sáng, ổ cắm, báo cháy, chỉ dẫn thoát nạn từng tầng → sơ đồ nguyên lý tủ điện → chống sét (mặt bằng mái, kim, dây xuống, cọc tiếp địa).
-- **TBA**: mặt bằng tổng thể vị trí trạm, mặt bằng trạm, sơ đồ một sợi, chi tiết móng/tiếp địa.
+  Đã xem tờ in: nền kiến trúc vẽ **nét mảnh/xám**, thiết bị và dây vẽ đậm; dây từ thiết bị về hộp nối vẽ **cung cong**; tên hình chữ hoa đậm, to, canh giữa dưới mặt bằng.
+  Góc dưới trái mỗi tờ: **bảng ký hiệu** (cột ký hiệu | diễn giải) và sơ đồ nguyên lý nhỏ của mạch trên tờ (vd. chiếu sáng sự cố).
+  Báo cháy: vẽ **vòng tròn phạm vi bảo vệ** đầu báo, kèm khối chữ "Yêu cầu bố trí" và bảng kiểm tra diện tích bảo vệ theo phòng.
+  Tủ điện: mỗi tủ một sơ đồ nguyên lý, bên dưới có **bảng hàng ngang** (tên mạch, công suất, dòng, tiết diện dây, ống). Tờ chi tiết: lắp đèn, quạt trần, ổ cắm, đi ống xuyên sàn, kèm bảng thống kê vật tư từng tờ.
+- **TBA**: mặt bằng tổng thể tuyến cáp trung thế và vị trí trạm (có ghi chú ký hiệu trụ, cáp hiện hữu/lắp mới) → sơ đồ một sợi tổng (đấu nối từ tuyến) → hình thức thi công trụ đấu nối + **bảng khối lượng vật tư trụ** → mặt trước/sau/hông trạm + móng trạm + **bảng khối lượng đào đắp, bê tông** → sơ đồ nguyên lý trạm (khoang trung thế, MBA, hạ thế) → tủ hạ thế/điện kế → tiếp địa trạm (mặt bằng cọc, mặt cắt rãnh) + bảng vật tư.
 
-## 6. Áp dụng trong thư viện vẽ
-- `Doc.fig(...)` đã ghi tên hình + TL dưới hình: giữ, thêm gạch chân, chữ tên hình cao 3.5 mm giấy, TL 2.5 mm.
+## 6. Áp dụng trong thư viện vẽ (`scripts/thu_vien/thuvien_ban_ve.py`)
+- Tên hình: chữ hoa 3.5 mm giấy, canh giữa dưới hình, gạch chân, dòng dưới `TL: 1/100` (đã làm).
+- `d.bang_thep(x, y, [(SH, cấu kiện, Ø, dài 1 thanh, số thanh/CK, số CK)])`: bảng thống kê thép, tổng dài và kg **tự tính** (kg/m = π·d²/4 × 7850 kg/m³). Đã thử: Ø16 9.8 m = 15.47 kg, khớp tính tay.
+- `d.ghi_chu_chung(x, y, [dòng...], ky_hieu=[(mã, diễn giải)])`: khối ghi chú chung (+ bảng ký hiệu nếu tờ chưa có `chu_giai`) cho tờ đầu Nước, Điện, PCCC.
+- `doc.ket_thuc(thư_mục, tên, che_do="model")`: dàn tờ **trong Model** như bộ mẫu: khung A3 × tỷ lệ, hình được COPY vào khung (bản gốc giữ nguyên), in Window theo `1:tỷ lệ`.
+  Hạn chế: mỗi tờ chỉ gom hình **cùng tỷ lệ** (bộ mẫu phóng chi tiết + DIMLFAC, thư viện chưa làm) → có thể nhiều tờ hơn kiểu Layout. Mặc định vẫn `che_do="layout"`. Chạy thử: đặt biến môi trường `HP_CHE_DO=model` cho `chay_thu.py`.
+- Báo cháy: vẽ vòng phạm vi bảo vệ quanh đầu báo (bán kính theo thiết bị, bản mẫu ghi GIẢ ĐỊNH).
 - Dàn chú thích vật liệu bằng đường dẫn ra **mép ngoài hình**, chữ hoa đầu dòng như bộ mẫu.
 - KC: luôn kèm bảng thống kê thép **tính bằng công thức** (không gõ số tay).
 - Nước/Điện: tờ đầu luôn có ghi chú chung + bảng ký hiệu.

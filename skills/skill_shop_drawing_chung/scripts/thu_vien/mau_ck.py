@@ -125,8 +125,8 @@ def san_dam(d):
     d.dim((0, 0), (200, 0), (100, -60)); d.dim((200, 0), (200, 400), (270, 200))
     d.note((40, 45), ["①"]); d.note((160, 355), ["②"]); d.note((100, 375), ["③ ĐAI"])
     d.fig("BẢNG THỐNG KÊ CỐT THÉP DẦM D1", 1, can=(), loai="bang")
-    d.bang(0, 0, [("SH", 10), ("HÌNH DẠNG", 30), ("Ø", 10), ("DÀI CẮT", 20), ("SỐ THANH", 18), ("TỔNG (M)", 18), ("KG", 18)],
-        [("1", "THẲNG", "16", "4900", "2", "=D*E/1000", "=F*1.58"), ("2", "THẲNG", "14", "4900", "2", "=D*E/1000", "=F*1.21"), ("3", "ĐAI KÍN", "6", "1100", "30", "=D*E/1000", "=F*0.222"), ("", "TỔNG", "", "", "", "", "=SUM")])
+    # chieu dai, so thanh lay theo hinh trai thep o tren (so lieu GIA DINH); tong dai + kg do thu vien tinh
+    d.bang_thep(0, 0, [(1, "D1", 16, 4900, 2, 1), (2, "D1", 14, 4900, 2, 1), (3, "D1 - ĐAI", 6, 1100, 30, 1)])
 
 def be_nuoc(d):
     d.fig("MẶT BẰNG BỂ NƯỚC NGẦM", 25, can=("dim", "hatch", "note"))

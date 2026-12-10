@@ -8,6 +8,7 @@ def mb_mep(d, ten, tyle=100):
     d.fig(ten, tyle, can=("dim", "note")); mb_nha(d, xam=True)
 
 def dien_cs(d):
+    d.fig("GHI CHÚ CHUNG", 1, can=(), loai="bang"); d.ghi_chu_chung(0, 0, ["SỐ LIỆU TRÊN BẢN VẼ LÀ GIẢ ĐỊNH ĐỂ LUYỆN TẬP.", "NỀN KIẾN TRÚC VẼ NÉT MẢNH, THIẾT BỊ VÀ DÂY VẼ ĐẬM.", "TIẾT DIỆN DÂY, CÔNG SUẤT ĐÈN THEO HỒ SƠ TÍNH TOÁN ĐƯỢC DUYỆT."])
     mb_mep(d, "MẶT BẰNG ĐIỆN CHIẾU SÁNG TẦNG 1")
     pts = [(1250, 1500), (3750, 1500), (1250, 3000), (3750, 3000), (1600, 6200), (4100, 7500)]
     for x, y in pts: d.sym("den", x, y)
@@ -44,6 +45,7 @@ def dien_nhe(d):
     d.note((3250, 0), ["CÁP CAT6 (" + GD + ")"])
 
 def ctn(d):
+    d.fig("GHI CHÚ CHUNG", 1, can=(), loai="bang"); d.ghi_chu_chung(0, 0, ["SỐ LIỆU TRÊN BẢN VẼ LÀ GIẢ ĐỊNH ĐỂ LUYỆN TẬP.", "ĐƯỜNG KÍNH, VẬT LIỆU ỐNG THEO BẢNG ỐNG CỦA HỒ SƠ.", "ĐỘ DỐC ỐNG THOÁT THEO THIẾT KẾ ĐƯỢC DUYỆT (CẦN KIỂM TRA)."])
     mb_mep(d, "MẶT BẰNG CẤP THOÁT NƯỚC")
     d.sym("phieu", 4100, 7400); d.sym("phieu", 4600, 8600); d.sym("dong_ho", -2000, 2000); d.sym("binh_nong", 4650, 6900)
     d.pl([(-2000, 2000), (300, 2000), (300, 8400), (3600, 8400)], lop="ONG"); d.pl([(300, 3800), (2500, 3800)], lop="ONG")
@@ -78,8 +80,11 @@ def chong_set(d):
     d.note((3000, 0), ["CỌC TIẾP ĐỊA (SỐ CỌC, ĐIỆN TRỞ THEO KỸ SƯ)"]); d.note((1500, 0), ["DÂY NỐI ĐẤT CHÔN SÂU THEO THIẾT KẾ"]); d.note((0, 1500), ["LÊN HỘP KIỂM TRA"]); d.chu_giai()
 
 def pccc_bao(d):
+    d.fig("GHI CHÚ CHUNG", 1, can=(), loai="bang"); d.ghi_chu_chung(0, 0, ["SỐ LIỆU TRÊN BẢN VẼ LÀ GIẢ ĐỊNH ĐỂ LUYỆN TẬP.", "VẼ VÒNG PHẠM VI BẢO VỆ ĐẦU BÁO THEO BÁN KÍNH CỦA THIẾT BỊ CHỌN.", "KHOẢNG CÁCH BỐ TRÍ THEO TIÊU CHUẨN HIỆN HÀNH (CẦN KIỂM TRA)."])
     mb_mep(d, "MẶT BẰNG BÁO CHÁY TỰ ĐỘNG")
     for x, y in ((1250, 2000), (3750, 2000), (1600, 6800), (4300, 5200)): d.sym("dau_khoi", x, y)
+    for x, y in ((1250, 2000), (3750, 2000), (1600, 6800), (4300, 5200)): d.circ(x, y, 1800, "THAY")  # vong pham vi bao ve kieu bo mau; ban kinh GIA DINH
+    d.note((1250 + 1273, 2000 + 1273), ["VÒNG PHẠM VI BẢO VỆ ĐẦU BÁO (BÁN KÍNH GIẢ ĐỊNH)"])
     d.sym("dau_nhiet", 3800, 3600); d.sym("nut_an", 500, 300); d.sym("chuong", 4600, 600); d.sym("trung_tam", 6300, 1000)
     d.hatch([(0, 0), (5000, 0), (5000, 4500), (0, 4500)], "nhat", vien=False)
     d.pl([(6300, 1000), (5300, 300), (500, 300), (1250, 2000), (3750, 2000), (3800, 3600), (4300, 5200), (1600, 6800)], lop="DAY"); d.pl([(6300, 1000), (4600, 600)], lop="DAY")

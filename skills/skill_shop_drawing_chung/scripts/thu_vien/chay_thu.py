@@ -17,7 +17,7 @@ for f in sorted(glob.glob(os.path.join(GOC, "mau_*.py"))):
 def chay(ten):
     tieu_de, ham = SPECS[ten]; d = os.path.join(GOC, "ban_ve_thu", ten).replace("\\", "/")
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
-    doc = Doc(tieu_de); ham(doc); scr, pdfs, loi = doc.ket_thuc(d, ten)
+    doc = Doc(tieu_de); ham(doc); scr, pdfs, loi = doc.ket_thuc(d, ten, os.environ.get("HP_CHE_DO", "layout"))
     p = os.path.join(d, "ve.scr"); open(p, "w", encoding="ascii").write(scr)
     try:
         with open(os.path.join(d, "ve.raw"), "wb") as fo:

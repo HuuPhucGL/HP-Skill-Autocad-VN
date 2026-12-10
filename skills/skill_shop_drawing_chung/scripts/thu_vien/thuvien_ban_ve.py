@@ -52,6 +52,7 @@ class Doc:
         self.cur = dict(ten=ten, s=tyle, ox=ox, oy=0, b=[1e18, 1e18, -1e18, -1e18], texts=[], notes=[],
                         nh=0, nd=0, can=set(can), loai=loai, sym=set(), vc=[], dl=[])
         self.figs.append(self.cur)
+        self.out.append('(setq hpm%da (entlast))' % i)  # moc: thuc the cua hinh i bat dau sau day (dung cho dan to trong Model)
         self.out.append('(setvar "DIMSCALE" %s)(setvar "DIMLFAC" 1.0)' % tyle)
         return self
     def _p(self, x, y):
@@ -166,6 +167,24 @@ class Doc:
             for i, r in enumerate(hang): self.txt(xx + 1.2 * s, y - (i + 2) * hh * s + 2 * s, r[j], 2.2)
             xx += w * s
         return y - n * hh * s
+    def bang_thep(self, x, y, ds):
+        """Bang thong ke thep kieu bo ho so KC: ds = [(so_hieu, cau_kien, phi_mm, dai_1_thanh_mm, so_thanh_1_ck, so_ck)].
+        Tong dai va khoi luong TINH bang cong thuc (kg/m = pi*d^2/4 * 7850e-6), khong go so tay. Tra ve (y_day_bang, tong_kg)."""
+        hang = []; tong = 0.0
+        for sh, ck, d, L, n1, nck in ds:
+            nt = n1 * nck; dai = nt * L / 1000.0; kg = dai * math.pi * d * d / 4 * 7.85e-3; tong += kg
+            hang.append([str(sh), ck, "Ø%g" % d, "%g" % L, str(n1), str(nck), str(nt), "%.2f" % dai, "%.2f" % kg])
+        hang.append(["", "TỔNG", "", "", "", "", "", "", "%.2f" % tong])
+        yb = self.bang(x, y, [("SH", 8), ("CẤU KIỆN", 20), ("Ø", 9), ("DÀI 1 THANH (mm)", 22), ("SỐ THANH/CK", 19), ("SỐ CK", 10), ("TỔNG THANH", 18), ("TỔNG DÀI (m)", 16), ("K.LƯỢNG (kg)", 16)], hang)
+        return yb, round(tong, 2)
+    def ghi_chu_chung(self, x, y, dong, ky_hieu=None):
+        """Khoi GHI CHU CHUNG + BANG KY HIEU (dau bo mon Nuoc, Dien, PCCC theo bo mau). ky_hieu = [(ma_ky_hieu, dien_giai)]."""
+        s = self.cur["s"]  # tieu de "GHI CHU CHUNG" la ten hinh (fig), khong ghi lap
+        for i, t in enumerate(dong, 1): self.txt(x, y, "%d. %s" % (i, t), 2.5); y -= 5 * s
+        if ky_hieu:
+            y -= 4 * s; self.txt(x, y, "BẢNG KÝ HIỆU", 3.5); y -= 3 * s
+            y = self.bang(x, y, [("KÝ HIỆU", 18), ("DIỄN GIẢI", 60)], [list(k) for k in ky_hieu])
+        return y
     def ngat(self, x1, y1, x2, y2):  # net ngat zig-zag
         s = self.cur["s"]; mx, my = (x1 + x2) / 2, (y1 + y2) / 2; ang = math.atan2(y2 - y1, x2 - x1); nx, ny = -math.sin(ang), math.cos(ang); d = 2 * s
         self.pl([(x1, y1), (mx - math.cos(ang) * d, my - math.sin(ang) * d), (mx + nx * d * 1.5, my + ny * d * 1.5), (mx - nx * d * 1.5, my - ny * d * 1.5), (mx + math.cos(ang) * d, my + math.sin(ang) * d), (x2, y2)], lop="THAY")
@@ -194,10 +213,12 @@ class Doc:
         self.txt(xm - w1 / 2, yt, ten, 3.5); self.line(xm - w1 / 2, yt - 1.2 * s, xm + w1 / 2, yt - 1.2 * s, "TEXT")
         if tl: self.txt(xm - len(tl) * 0.8 * 2.5 * s / 2, yt - 5 * s, tl, 2.5)
     # ---------- dan trang + in ----------
-    def ket_thuc(self, thu_muc, ten_file):
+    def ket_thuc(self, thu_muc, ten_file, che_do="layout"):
+        """che_do="layout": moi to la 1 Layout A3 + viewport (mac dinh theo quy chuan anh Phuc).
+        che_do="model": kieu bo ho so TKTC mau - moi to la khung A3 phong theo ty le dat trong Model, hinh cung ty le gom chung to, in theo Window."""
         loi = []
-        for c in self.figs:
-            self.cur = c; self._ket()
+        for i, c in enumerate(self.figs):
+            self.out.append('(setq hpm%db (entlast))' % i); self.cur = c; self._ket(); self.out.append('(setq hpm%dc (entlast))' % i)
         for c in self.figs:
             w = (c["b"][2] - c["b"][0]) / c["s"] + 8; h = (c["b"][3] - c["b"][1]) / c["s"] + 8; c["w"], c["h"] = w, h
             if w > 390 or h > 246: loi.append("Hình '%s' %.0fx%.0f mm vượt khổ A3 → giảm tỷ lệ/tách" % (c["ten"], w, h))
@@ -225,9 +246,10 @@ class Doc:
                     if a[0] < o[2] and o[0] < a[2] and a[1] < o[3] and o[1] < a[3]: loi.append("Hình '%s': %s đè %s" % (c["ten"], a[4], o[4]))
         # xep hinh: first-fit tren cac ke (shelf) cua moi to A3, vung 15..405 x 22..268
         to = []  # moi to: dict(ke=[[y_tren, cao, x_tiep]], y_con=...)
-        for c in sorted(self.figs, key=lambda c: -c["h"]):
+        for c in sorted(self.figs, key=lambda c: (c["s"], -c["h"]) if che_do == "model" else (0, -c["h"])):
             dat = False
             for t in to:
+                if che_do == "model" and t["ds"][0]["s"] != c["s"]: continue  # Model: 1 to chi 1 ty le
                 for k in t["ke"]:
                     if c["h"] <= k[1] + 0.01 and k[2] + c["w"] <= 405:
                         c["vp"] = (k[2], k[0] - c["h"], k[2] + c["w"], k[0]); k[2] += c["w"] + 3; t["ds"].append(c); dat = True; break
@@ -237,6 +259,7 @@ class Doc:
             if not dat:
                 t = dict(ke=[[268, c["h"], 15 + c["w"] + 3]], y=268 - c["h"] - 3, ds=[c]); c["vp"] = (15, 268 - c["h"], 15 + c["w"], 268); to.append(t)
         to = [t["ds"] for t in to]
+        if che_do == "model": return self._dan_model(to, thu_muc, ten_file, loi)
         n = len(to); pdfs = []
         for i, ds in enumerate(to, 1):
             lo = "T%02d" % i
@@ -253,5 +276,28 @@ class Doc:
         self.out.append('(setvar "CMDECHO" 1)(setvar "BACKGROUNDPLOT" 0)')
         for i, p in enumerate(pdfs, 1):
             self.out += ["-PLOT", "Y", "T%02d" % i, "DWG To PDF.pc3", "ISO_full_bleed_A3_(420.00_x_297.00_MM)", "M", "L", "N", "L", "1:1", "0,0", "Y", "monochrome.ctb", "Y", "N", "N", "N", "\"%s\"" % p, "Y", "Y"]
+        self.out.append('(command "_.QSAVE")')
+        return "\n".join(self.out) + "\n", pdfs, loi
+
+    def _dan_model(self, to, thu_muc, ten_file, loi):
+        """Dan to trong Model: chep (COPY) thuc the tung hinh vao khung A3 x ty le, dat duoi vung ve; in Window 1:S."""
+        n = len(to); pdfs = []; ymin = min(c["b"][1] for c in self.figs); yo = ymin - 20000
+        self.out.append("(defun hp-gom (m1 m2 ss / e) (setq e (if m1 (entnext m1) (entnext))) (while (and e (not (eq e (entnext m2))) ) (ssadd e ss) (setq e (entnext e))) ss)")
+        nf = len(self.figs); cuoi = []
+        for i, ds in enumerate(to, 1):
+            S = ds[0]["s"]; yo -= 297 * S + 5000; xo = 0
+            self.out.append('(setvar "CLAYER" "KHUNG")(command "_.RECTANG" "%g,%g" "%g,%g")' % (xo + 10 * S, yo + 10 * S, xo + 410 * S, yo + 287 * S))
+            self.out.append('(entmake (list (cons 0 "TEXT") (cons 8 "TEXT") (cons 7 "HP-ARIAL") (cons 10 (list %g %g 0)) (cons 40 %g) (cons 1 "%s")))' % (xo + 15 * S, yo + 276 * S, 4.0 * S, u("%s - TỜ %02d/%02d (BẢN VẼ THỬ - SỐ LIỆU GIẢ ĐỊNH)" % (self.tieu_de.upper(), i, n))))
+            for c in ds:
+                k = self.figs.index(c); x1, y1, x2, y2 = c["vp"]
+                sx = (c["b"][0] + c["b"][2]) / 2; sy = (c["b"][1] + c["b"][3]) / 2; dx = xo + (x1 + x2) / 2 * S; dy = yo + (y1 + y2) / 2 * S
+                ket1 = ("hpm%da" % (k + 1)) if k + 1 < nf else "hpm0b"
+                self.out.append('(setq ss (ssadd))(hp-gom hpm%da %s ss)(hp-gom hpm%db hpm%dc ss)' % (k, ket1, k, k))
+                self.out.append('(if (> (sslength ss) 0) (command "_.COPY" ss "" "%g,%g" "%g,%g"))' % (sx, sy, dx, dy))
+            p = "%s/%s_M%02d.pdf" % (thu_muc, ten_file, i); pdfs.append(p); cuoi.append((p, S, xo, yo))
+        self.out.append('(command "_.SAVEAS" "2018" "%s/%s.dwg")' % (thu_muc, ten_file))
+        self.out.append('(setvar "CMDECHO" 1)(setvar "BACKGROUNDPLOT" 0)(setvar "CTAB" "Model")')
+        for p, S, xo, yo in cuoi:
+            self.out += ["-PLOT", "Y", "Model", "DWG To PDF.pc3", "ISO_full_bleed_A3_(420.00_x_297.00_MM)", "M", "L", "N", "W", "%g,%g" % (xo, yo), "%g,%g" % (xo + 420 * S, yo + 297 * S), "1:%g" % S, "0,0", "Y", "monochrome.ctb", "Y", "A", "\"%s\"" % p, "N", "Y"]
         self.out.append('(command "_.QSAVE")')
         return "\n".join(self.out) + "\n", pdfs, loi
