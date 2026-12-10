@@ -200,12 +200,12 @@ def xu_ly(d):
 def phan_lo(d):
     d.fig("BẢN ĐỒ QUY HOẠCH PHÂN LÔ", 500, can=("dim", "note"))
     d.pl([(0, 0), (100000, 0), (100000, 60000), (0, 60000)], True, "RANH"); d.hrect(0, 26000, 100000, 39000, "nhat")
-    d.line(0, 23000, 100000, 23000, "RANH"); d.line(0, 42000, 100000, 42000, "RANH")
+    d.line(0, 17000, 100000, 17000, "RANH"); d.line(0, 43000, 100000, 43000, "RANH")
     for i in range(20):
-        x = i * 5000; d.rect(x, 0, x + 5000, 20000, "CAT"); d.rect(x, 42000, x + 5000, 60000, "CAT")
+        x = i * 5000; d.rect(x, 0, x + 5000, 20000, "CAT"); d.rect(x, 40000, x + 5000, 60000, "CAT")
         d.txt(x + 1000, 10000, "L%02d" % (i + 1), 2.0); d.txt(x + 1000, 51000, "L%02d" % (i + 21), 2.0)
     d.dim((0, 0), (5000, 0), (2500, -6000)); d.dim((100000, 26000), (100000, 39000), (108000, 32500), "ĐƯỜNG 13M"); d.dim((100000, 0), (100000, 20000), (108000, 10000))
-    d.note((50000, 23000), ["CHỈ GIỚI XÂY DỰNG (LÙI 3M - " + GD + ")"]); d.note((70000, 26000), ["CHỈ GIỚI ĐƯỜNG ĐỎ"]); d.bac(115000, 55000)
+    d.note((50000, 17000), ["CHỈ GIỚI XÂY DỰNG (LÙI 3M - " + GD + ")"]); d.note((70000, 26000), ["CHỈ GIỚI ĐƯỜNG ĐỎ"]); d.note((30000, 23000), ["DẢI CÂY XANH 6M"]); d.bac(115000, 55000)
     d.fig("BẢNG CƠ CẤU SỬ DỤNG ĐẤT", 1, can=(), loai="bang")
     d.bang(0, 0, [("LOẠI ĐẤT", 50), ("DIỆN TÍCH (M²)", 30), ("TỶ LỆ (%)", 22)], [("ĐẤT Ở (40 LÔ)", "4000.00", "66.67"), ("ĐẤT GIAO THÔNG", "1300.00", "21.67"), ("ĐẤT CÂY XANH", "700.00", "11.67"), ("TỔNG", "6000.00", "100.00")])
     d.txt(0, -40, "DIỆN TÍCH TỰ TÍNH TỪ POLYLINE KÍN, KIỂM TRA TỔNG KHÉP", 2.5)
@@ -217,7 +217,7 @@ def dia_chinh(d):
     for i, (x, y) in enumerate(P): d.circ(x, y, 250, "KYHIEU"); d.txt(x + 400, y + 400, str(i + 1), 2.5, "KYHIEU")
     for i in range(4):
         a, b = P[i], P[(i + 1) % 4]; L = math.hypot(b[0] - a[0], b[1] - a[1]) / 1000; d.txt((a[0] + b[0]) / 2 + 600, (a[1] + b[1]) / 2 - 1500, "%.2f" % L, 2.2)
-    d.txt(5000, 13000, "THỬA 125 - ODT", 3); d.txt(5000, 10500, "S = 468.20 M²", 2.5); d.bac(25000, 24000)
+    d.txt(5000, 13000, "THỬA 125 - ODT", 3); d.txt(5000, 10500, "S = 466.10 M²", 2.5); d.bac(25000, 24000)
     d.note((19300, 25400), ["MỐC RANH (TỌA ĐỘ VN-2000)"])
     d.dim(P[0], P[1], (9000, -3000)) if False else d.dim((0, 0), (18500, 0), (9250, -4000))
     d.fig("BẢNG TỌA ĐỘ ĐỈNH THỬA", 1, can=(), loai="bang")
@@ -229,11 +229,11 @@ def trich_do(d):
     d.fig("SƠ ĐỒ TRÍCH ĐO TÁCH THỬA", 200, can=("dim", "note"))
     d.pl(P, True, "RANH"); d.line(-300 + 0, 9000, 12500, 8000, "KHUAT")
     for i, (x, y) in enumerate(P): d.circ(x, y, 250, "KYHIEU"); d.txt(x + 400, y + 400, str(i + 1), 2.5, "KYHIEU")
-    d.txt(3000, 4000, "THỬA 125A: S = 101.10 M²", 2.5); d.txt(3000, 14000, "THỬA 125B: S = 144.92 M²", 2.5)
+    d.txt(3000, 4000, "THỬA 125A: S = 105.45 M²", 2.5); d.txt(3000, 14000, "THỬA 125B: S = 146.88 M²", 2.5)
     d.dim((0, 0), (12000, 0), (6000, -3000)); d.dim((12500, 8000), (12200, 20000), (16000, 14000))
     d.note((6100, 8500), ["ĐƯỜNG TÁCH THỬA"]); d.bac(17000, 20000)
     d.fig("BẢNG SO SÁNH DIỆN TÍCH", 1, can=(), loai="bang")
-    d.bang(0, 0, [("HẠNG MỤC", 48), ("EXCEL GAUSS (M²)", 32), ("AUTOCAD (M²)", 28), ("CHÊNH (M²)", 22)], [("THỬA 125A", "101.10", "101.10", "0.00"), ("THỬA 125B", "144.92", "144.92", "0.00"), ("TỔNG / GCN", "246.02", "246.00 (GCN)", "+0.02")])
+    d.bang(0, 0, [("HẠNG MỤC", 48), ("EXCEL GAUSS (M²)", 32), ("AUTOCAD (M²)", 28), ("CHÊNH (M²)", 22)], [("THỬA 125A", "105.45", "105.45", "0.00"), ("THỬA 125B", "146.88", "146.88", "0.00"), ("TỔNG / GCN", "252.33", "252.30 (GCN - GIẢ ĐỊNH)", "+0.03")])
 
 SPECS = {
  "skill_san_vuon": ("Sân vườn", san_vuon), "skill_trong_cay": ("Trồng cây", trong_cay), "skill_ho_ca_tieu_canh": ("Hồ cá Koi", ho_ca),

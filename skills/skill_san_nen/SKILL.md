@@ -107,6 +107,9 @@ Lỗi hay gặp của ngành:
 - Ranh đào đắp hợp lý
 - Khối lượng có công thức
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất Excel CÓ CÔNG THỨC (openpyxl) và kiểm bằng Excel thật chạy ẩn: `skill_shop_drawing_chung/scripts/thu_vien/xuat_excel.py` + `kiem_excel.ps1` — mẫu: `vi_du/*.xlsx`. Lưới ô vuông: h TB = Ztk − TB 4 đỉnh; đắp/đào tách cột.
+
 ## 8. Skill liên quan
 - `skill_tuyen_duong`
 - `skill_san_vuon`

@@ -99,5 +99,10 @@ Lỗi hay gặp của ngành:
 - Diện tích Excel = AutoCAD
 - Tách đúng
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất Excel CÓ CÔNG THỨC (openpyxl) và kiểm bằng Excel thật chạy ẩn: `skill_shop_drawing_chung/scripts/thu_vien/xuat_excel.py` + `kiem_excel.ps1` — mẫu: `vi_du/*.xlsx`. Công thức Gauss; diện tích polyline AutoCAD = Excel (252.33 m² ở bài mẫu).
+- Đo/đếm trực tiếp trên file .dwg (bản sao) bằng `skill_shop_drawing_chung/scripts/thu_vien/do_dem.lsp` + `chay_do_dem.py` (diện tích polyline kín, đếm circle/block, diện tích hatch) rồi đối chiếu bảng.
+- Bài học: diện tích ghi trên bản vẽ PHẢI tính từ tọa độ (đã bắt lỗi ghi tay sai ở bản mẫu đầu).
+
 ## 8. Skill liên quan
 - `skill_ban_do_dia_chinh`

@@ -103,6 +103,9 @@ Lỗi hay gặp của ngành:
 - Khớp sơ đồ
 - Ký hiệu đúng
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất Excel CÓ CÔNG THỨC (openpyxl) và kiểm bằng Excel thật chạy ẩn: `skill_shop_drawing_chung/scripts/thu_vien/xuat_excel.py` + `kiem_excel.ps1` — mẫu: `vi_du/*.xlsx`. Bảng phụ tải: Ptt = P×Ks, Itt = Ptt×1000/(220×cosφ); MCB/dây vẫn do kỹ sư chọn.
+
 ## 8. Skill liên quan
 - `skill_dien_chieu_sang`
 - `skill_tu_dien_cong_nghiep`

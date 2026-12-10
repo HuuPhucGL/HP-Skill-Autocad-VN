@@ -100,6 +100,10 @@ Lỗi hay gặp của ngành:
 - Công thức, không số cứng
 - Kiểm chứng ngẫu nhiên bằng số đo độc lập
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất Excel CÓ CÔNG THỨC (openpyxl) và kiểm bằng Excel thật chạy ẩn: `skill_shop_drawing_chung/scripts/thu_vien/xuat_excel.py` + `kiem_excel.ps1` — mẫu: `vi_du/*.xlsx`. Có diễn giải, phần trừ (SL âm), làm tròn 2 số lẻ.
+- Đo/đếm trực tiếp trên file .dwg (bản sao) bằng `skill_shop_drawing_chung/scripts/thu_vien/do_dem.lsp` + `chay_do_dem.py` (diện tích polyline kín, đếm circle/block, diện tích hatch) rồi đối chiếu bảng.
+
 ## 8. Skill liên quan
 - `hp-du-toan`
 - `skill_hoan_cong`

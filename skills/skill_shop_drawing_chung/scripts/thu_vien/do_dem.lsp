@@ -1,0 +1,13 @@
+;;; Lenh: (hp-do-dem "ket_qua.txt") - do dem tren ban ve: moi LWPOLYLINE kin (layer, dien tich), CIRCLE (ban kinh), HATCH (mau, dien tich)
+;;; Chay ngam accoreconsole. Ngay viet: 10/12/2026
+(defun hp-do-dem (out / f ss i e d)
+  (setvar "CTAB" "Model") (vl-load-com) (setq f (open out "w"))
+  (if (setq ss (ssget "_X" '((0 . "LWPOLYLINE") (410 . "Model"))))
+    (progn (setq i 0) (while (< i (sslength ss)) (setq e (ssname ss i) d (entget e))
+      (if (= 1 (logand 1 (cdr (assoc 70 d)))) (progn (write-line (strcat "PL|" (cdr (assoc 8 d)) "|" (rtos (vlax-curve-getArea e) 2 2) "|" (itoa (cdr (assoc 90 d)))) f)))
+      (setq i (1+ i)))))
+  (if (setq ss (ssget "_X" '((0 . "CIRCLE") (410 . "Model"))))
+    (progn (setq i 0) (while (< i (sslength ss)) (setq d (entget (ssname ss i))) (write-line (strcat "CI|" (cdr (assoc 8 d)) "|" (rtos (cdr (assoc 40 d)) 2 2)) f) (setq i (1+ i)))))
+  (if (setq ss (ssget "_X" '((0 . "HATCH") (410 . "Model"))))
+    (progn (setq i 0) (while (< i (sslength ss)) (setq e (ssname ss i) d (entget e)) (command "_.AREA" "_O" e) (write-line (strcat "HA|" (cdr (assoc 2 d)) "|" (rtos (getvar "AREA") 2 2)) f) (setq i (1+ i)))))
+  (close f) (princ))

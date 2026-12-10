@@ -120,6 +120,9 @@ Lỗi hay gặp của ngành:
 - Bảng cắt khớp bản vẽ
 - Phụ kiện đúng mã
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất Excel CÓ CÔNG THỨC (openpyxl) và kiểm bằng Excel thật chạy ẩn: `skill_shop_drawing_chung/scripts/thu_vien/xuat_excel.py` + `kiem_excel.ps1` — mẫu: `vi_du/*.xlsx`. Bảng cắt ván: dài/rộng cắt = hoàn thiện − trừ chỉ (ô nhập tay theo xưởng).
+
 ## 8. Skill liên quan
 - `hp-sketchup-noi-that`
 - `skill_noi_that_mat_bang`

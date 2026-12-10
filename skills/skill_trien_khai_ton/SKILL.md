@@ -99,5 +99,8 @@ Lỗi hay gặp của ngành:
 - Khai triển khép kín
 - Kiểm bằng cách cuộn mô hình giấy
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất DXF đường cắt 1:1 cho máy cắt: `skill_shop_drawing_chung/scripts/thu_vien/xuat_dxf.lsp` + `chay_dxf.py` (lọc polyline kín theo layer, DXFOUT Objects) và kiểm bằng ezdxf: chu vi 2 cung = πD miệng phễu (sai số dây cung < 0.3%). Mẫu: `vi_du/duong_cat_phieu.dxf`.
+
 ## 8. Skill liên quan
 - `skill_co_khi_chi_tiet`

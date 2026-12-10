@@ -102,6 +102,9 @@ Lỗi hay gặp của ngành:
 - Tag đầy đủ
 - Dòng chảy rõ
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Đã thử lệnh `pid` của MCP hp-mcp-autocad (backend ezdxf): KHÔNG có thư viện ký hiệu (`list_symbols` rỗng), ký hiệu chỉ là khung tạm rất nhỏ → KHÔNG dùng ra bản vẽ chuẩn. Dùng thư viện vẽ chung (`skill_shop_drawing_chung/scripts/thu_vien/`) cho ký hiệu P&ID; MCP chỉ dùng `setup_layers` (7 layer PID-*). Khi MCP nối AutoCAD có nạp thư viện CTO thì kiểm lại.
+
 ## 8. Skill liên quan
 - `skill_bo_tri_day_chuyen`
 - `skill_khi_nen_hoi`

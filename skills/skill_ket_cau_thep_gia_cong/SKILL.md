@@ -103,6 +103,9 @@ Lỗi hay gặp của ngành:
 - Thống kê kg có công thức
 - Chi tiết hàn rõ
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất Excel CÓ CÔNG THỨC (openpyxl) và kiểm bằng Excel thật chạy ẩn: `skill_shop_drawing_chung/scripts/thu_vien/xuat_excel.py` + `kiem_excel.ps1` — mẫu: `vi_du/*.xlsx`. kg/m lấy theo catalogue (ô nhập tay).
+
 ## 8. Skill liên quan
 - `skill_ban_ma_bu_long`
 - `skill_ket_cau_thep`

@@ -104,6 +104,10 @@ Lỗi hay gặp của ngành:
 - Số lượng khớp bản vẽ
 - Quy cách đủ
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Xuất Excel CÓ CÔNG THỨC (openpyxl) và kiểm bằng Excel thật chạy ẩn: `skill_shop_drawing_chung/scripts/thu_vien/xuat_excel.py` + `kiem_excel.ps1` — mẫu: `vi_du/*.xlsx`.
+- Đo/đếm trực tiếp trên file .dwg (bản sao) bằng `skill_shop_drawing_chung/scripts/thu_vien/do_dem.lsp` + `chay_do_dem.py` (diện tích polyline kín, đếm circle/block, diện tích hatch) rồi đối chiếu bảng. Đếm cây theo bán kính tán / tên block; thảm cỏ = tổng diện tích hatch GRASS.
+
 ## 8. Skill liên quan
 - `skill_san_vuon`
 - `skill_tuoi_cay`

@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.6 (10/12/2026)
+
+- **Kiểm thử thật các tính năng ngoài bản vẽ:** Excel có công thức cho 9 skill (kiểm bằng Excel thật: 18/18 ô đúng);
+  đo/đếm trên file .dwg (8/8 khớp bảng); xuất DXF đường cắt khai triển (chu vi cung đúng πD); tạo bản hoàn công
+  không đụng file gốc (SHA-256 không đổi, chống ghi đè); thử lệnh P&ID của MCP (backend ezdxf chưa có thư viện ký hiệu → ghi chú trong skill).
+- **Sửa lỗi số liệu bản vẽ mẫu do phép kiểm phát hiện:** diện tích địa chính, trích đo, độ sâu lô phân lô, bảng cắt ván.
+- Mỗi skill liên quan có mục **7b. Tính năng đã kiểm thử thật**; công cụ kiểm ở `skill_shop_drawing_chung/scripts/thu_vien/`.
+
 ## 1.0.0-hp.5 (10/12/2026)
 
 - **Vẽ thử và in kiểm chứng toàn bộ 64 skill ngành** bằng AutoCAD chạy ngầm (79 tờ A3, số liệu GIẢ ĐỊNH):

@@ -100,5 +100,8 @@ Lỗi hay gặp của ngành:
 - Đủ 5 thay đổi có đám mây + số
 - Bảng sửa đổi khớp
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Tạo bản hoàn công KHÔNG đụng file gốc: `skill_shop_drawing_chung/scripts/thu_vien/sao_hoan_cong.py <file.dwg> YYMMDD` — sao file đổi ngày ở đầu tên + hậu tố HOAN CONG, vẽ đám mây + dấu trên bản sao, kiểm SHA-256 file gốc không đổi, từ chối ghi đè nếu file đã có.
+
 ## 8. Skill liên quan
 - `skill_do_boc_khoi_luong_tu_cad`

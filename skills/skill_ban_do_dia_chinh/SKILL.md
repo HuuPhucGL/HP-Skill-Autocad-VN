@@ -101,6 +101,9 @@ Lỗi hay gặp của ngành:
 - Diện tích khớp
 - Bảng đủ
 
+## 7b. Tính năng đã kiểm thử thật (10/12/2026)
+- Đo/đếm trực tiếp trên file .dwg (bản sao) bằng `skill_shop_drawing_chung/scripts/thu_vien/do_dem.lsp` + `chay_do_dem.py` (diện tích polyline kín, đếm circle/block, diện tích hatch) rồi đối chiếu bảng. Bài học: đã bắt lỗi diện tích ghi tay sai (468.20 → đúng 466.10).
+
 ## 8. Skill liên quan
 - `skill_trich_do_thua_dat`
 - `skill_quy_hoach_phan_lo`
