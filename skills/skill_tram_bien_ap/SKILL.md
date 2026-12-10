@@ -1,0 +1,67 @@
+---
+name: skill_tram_bien_ap
+description: Vẽ bản vẽ trạm biến áp phân phối trong AutoCAD: sơ đồ nguyên lý một sợi (trung thế, máy biến áp, hạ thế), mặt bằng bố trí thiết bị trạm, mặt cắt, tiếp địa trạm; thông số thiết bị lấy từ thiết kế được duyệt; không tự chọn thiết bị. Dùng khi anh Phúc hoặc học viên gọi /skill_tram_bien_ap, hoặc nói "trạm biến áp", "sơ đồ một sợi", "single line diagram", "bố trí trạm", "tủ trung thế", kể cả khi không nhắc tên skill.
+---
+
+# Trạm biến áp, sơ đồ một sợi
+
+Ngày viết: 10/12/2026. Ngành: Điện – năng lượng. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Thiết kế điện được duyệt: công suất, thiết bị |  | Có |
+| Kiểu trạm | trạm treo/giàn/kios/phòng | Có |
+| Mẫu của điện lực địa phương |  | Có |
+
+## 2. Nguồn mẫu
+- Mẫu trạm của điện lực địa phương (rất quan trọng: mỗi nơi khác).
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Sơ đồ một sợi | — | TBA-SODO |
+| 2 | Mặt bằng bố trí thiết bị, khoảng cách an toàn theo mẫu | 1/50 | TBA-MATBANG |
+| 3 | Mặt cắt trạm | 1/50 | TBA-MATCAT |
+| 4 | Mặt bằng tiếp địa | 1/100 | TBA-TIEPDIA |
+| 5 | Bảng thiết bị | — | TBA-BANG |
+
+## 4. Dàn trang
+- Theo mẫu điện lực.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Ký hiệu thiết bị không thống nhất
+- Thông số trên sơ đồ khác bảng
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Quy phạm trang bị điện
+- Quy định của điện lực địa phương
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Trạm kios (thông số giảng viên cấp).
+
+**Tiêu chí chấm:**
+- Sơ đồ đúng
+- Bảng khớp
+
+## 8. Skill liên quan
+- `skill_tu_dien_cong_nghiep`
+- `skill_chong_set_tiep_dia`

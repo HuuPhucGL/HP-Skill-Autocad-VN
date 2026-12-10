@@ -1,0 +1,65 @@
+---
+name: skill_shop_drawing_chung
+description: Quy trình chung để làm mọi loại shop drawing trong AutoCAD (rút từ skill nhôm kính): lấy mẫu từ bản đã duyệt, tách block, đọc điểm căn từ dim, xử lý bản vẽ phóng tỷ lệ, ghép vào hình, dim số thật, dàn 1 trang A3 nhiều viewport, in thử kiểm chứng. Dùng khi anh Phúc hoặc học viên gọi /skill_shop_drawing_chung, hoặc nói "shop drawing", "bản vẽ shop", "quy trình shop", "triển khai shop", "làm shop theo mẫu", kể cả khi không nhắc tên skill.
+---
+
+# Khung quy trình shop drawing chung
+
+Ngày viết: 10/12/2026. Ngành: Hồ sơ – dạy học. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Bản shop mẫu đã duyệt |  | Có |
+| Hạng mục cần làm |  | Có |
+
+## 2. Nguồn mẫu
+- Toàn bộ script của `skill_shop_nhom_kinh/scripts`.
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Khảo sát mẫu (khao_sat_dwg.lsp) | — | — |
+| 2 | Tách block, xem trước (tach_block.ps1) | — | — |
+| 3 | Kiểm tra DIMLFAC/LinearScaleFactor | — | — |
+| 4 | Đọc điểm căn (doc_dim_block.lsp), ghép hình | — | — |
+| 5 | Dàn trang + in thử (in_thu_layout.lsp) | — | — |
+
+## 4. Dàn trang
+- Theo skill_shop_nhom_kinh mục 4.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Thu nhỏ block phóng 10x làm dim sai
+- Kiểm Layout bằng plot_pdf của MCP
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Theo bộ môn của hạng mục
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Làm lại skill nhôm kính cho 1 cửa sổ 2 cánh.
+
+**Tiêu chí chấm:**
+- Đúng 5 bước
+- Có in thử
+
+## 8. Skill liên quan
+- `skill_shop_nhom_kinh`
+- `skill_cua_go_cua_thep`

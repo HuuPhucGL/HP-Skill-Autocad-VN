@@ -1,0 +1,70 @@
+---
+name: skill_ket_cau_thep_gia_cong
+description: Vẽ bản vẽ shop gia công kết cấu thép nhỏ trong AutoCAD: mặt đứng, mặt cắt, đánh mã cấu kiện, chi tiết liên kết, ký hiệu hàn, bản mã, lỗ bu lông, bảng thống kê thép (kg tính từ khối lượng riêng/kg/m theo catalogue thép hình); dàn A3 và in thử. Dùng khi anh Phúc hoặc học viên gọi /skill_ket_cau_thep_gia_cong, hoặc nói "shop thép", "bản vẽ gia công sắt", "lan can sắt", "cầu thang sắt", "khung kèo thép", "thống kê thép hình", kể cả khi không nhắc tên skill.
+---
+
+# Shop thép gia công (lan can, cầu thang sắt, mái, khung kèo nhỏ)
+
+Ngày viết: 10/12/2026. Ngành: Cơ khí – kết cấu thép. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Kích thước tổng thể, vị trí lắp | đo thực tế | Có |
+| Tiết diện thép hình/hộp | kỹ sư kết cấu chọn | Có |
+| Bảng kg/m từng tiết diện | catalogue nhà sản xuất | Có |
+| Sơn/mạ, hoàn thiện |  | Nên có |
+
+## 2. Nguồn mẫu
+- Shop thép mẫu đã duyệt của xưởng.
+- Catalogue thép hình (không tự đặt kg/m).
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Mặt bằng/mặt đứng bố trí, đánh mã cấu kiện | 1/20–1/50 | KT-BOTRI |
+| 2 | Bản vẽ từng cấu kiện: chiều dài cắt, lỗ, bản mã | 1/10 | KT-CAUKIEN |
+| 3 | Chi tiết liên kết, ký hiệu hàn | 1/5 | KT-CHITIET |
+| 4 | Bảng thống kê: mã, tiết diện, dài, số lượng, kg/m, tổng kg (Excel công thức) | — | KT-BANG |
+
+## 4. Dàn trang
+- Tờ bố trí riêng, mỗi cấu kiện chính 1 khung.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Chiều dài cắt không trừ khe hàn/bản mã
+- Ký hiệu hàn thiếu kích thước mối hàn
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Kết cấu thép – gia công, lắp dựng, nghiệm thu
+- Ký hiệu hàn trên bản vẽ
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Cầu thang sắt 1 vế 14 bậc, lan can hộp (tiết diện giảng viên cấp).
+
+**Tiêu chí chấm:**
+- Mã cấu kiện thống nhất
+- Thống kê kg có công thức
+- Chi tiết hàn rõ
+
+## 8. Skill liên quan
+- `skill_ban_ma_bu_long`
+- `skill_ket_cau_thep`
+- `skill_cau_thang`

@@ -1,0 +1,65 @@
+---
+name: skill_co_khi_lap_rap
+description: Vẽ bản vẽ lắp cơ khí trong AutoCAD: hình biểu diễn lắp, kích thước bao/lắp ráp/lắp đặt, đánh số vị trí chi tiết, bảng kê (BOM) tự đếm bằng block có thuộc tính, yêu cầu lắp ráp; xuất BOM ra Excel; in thử. Dùng khi anh Phúc hoặc học viên gọi /skill_co_khi_lap_rap, hoặc nói "bản vẽ lắp", "bảng kê vật tư", "BOM", "đánh số chi tiết", "bản vẽ lắp ráp", kể cả khi không nhắc tên skill.
+---
+
+# Bản vẽ lắp và bảng kê vật tư (BOM)
+
+Ngày viết: 10/12/2026. Ngành: Cơ khí. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Danh sách chi tiết + chi tiết tiêu chuẩn (bu lông, ổ lăn…) | mã, số lượng | Có |
+| Bản vẽ/3D các chi tiết |  | Có |
+| Kích thước lắp đặt |  | Nên có |
+
+## 2. Nguồn mẫu
+- Bản vẽ cơ khí mẫu đã duyệt của xưởng/công ty (khung tên, cách ghi dung sai, bảng kê).
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Hình biểu diễn lắp, hình cắt cục bộ | theo cụm | CK-NETCOBAN |
+| 2 | Kích thước bao, lắp ghép, lắp đặt | — | CK-DIM |
+| 3 | Đánh số vị trí (balloon block có thuộc tính) | — | CK-SOVT |
+| 4 | Bảng kê: số TT, tên, số lượng, vật liệu, ghi chú (đếm từ block) | — | CK-BANG |
+
+## 4. Dàn trang
+- A3/A2; bảng kê đặt trên khung tên.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Số vị trí không khớp bảng kê
+- Chi tiết tiêu chuẩn thiếu ký hiệu
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Bản vẽ lắp, bảng kê (TCVN/ISO tương ứng)
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Cụm gối đỡ trục (6 chi tiết, có ổ lăn) — giảng viên cấp bản vẽ chi tiết.
+
+**Tiêu chí chấm:**
+- Đánh số theo chiều kim đồng hồ
+- BOM khớp
+- Kích thước lắp đủ
+
+## 8. Skill liên quan
+- `skill_co_khi_chi_tiet`

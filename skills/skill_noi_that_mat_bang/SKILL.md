@@ -1,0 +1,80 @@
+---
+name: skill_noi_that_mat_bang
+description: Vẽ bộ mặt bằng nội thất nhà ở/căn hộ trong AutoCAD: mặt bằng bố trí đồ, mặt bằng trần (cao độ, đèn), mặt bằng lát sàn, mặt bằng điện nội thất (ổ cắm, công tắc theo đồ), dàn Layout A3 tỷ lệ 1/50 và in thử kiểm chứng. Dùng khi anh Phúc hoặc học viên gọi /skill_noi_that_mat_bang, hoặc nói "vẽ mặt bằng nội thất", "bố trí nội thất", "mặt bằng trần nội thất", "mặt bằng lát sàn", "điện nội thất", "layout nội thất", kể cả khi không nhắc tên skill.
+---
+
+# Mặt bằng nội thất (bố trí, trần, sàn, điện nội thất)
+
+Ngày viết: 10/12/2026. Ngành: Nội thất. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Mặt bằng kiến trúc nền | file .dwg tường, cột, cửa | Có |
+| Công năng từng phòng | phòng khách, ngủ 1, bếp… | Có |
+| Danh mục đồ + kích thước | sofa 2200x900, giường 1800x2000 (theo hàng thật) | Có |
+| Cao độ trần, kiểu trần | trần phẳng / giật cấp, cao độ hoàn thiện | Có |
+| Vật liệu sàn, khổ gạch/sàn gỗ | gạch 600x600, sàn gỗ 808x130 | Nên có |
+| Thiết bị điện dùng | tivi, bếp từ, máy lạnh, rèm điện | Nên có |
+
+## 2. Nguồn mẫu
+- Mẫu bản vẽ nội thất đã duyệt của anh/công ty (mặt bằng, khai triển, chi tiết đồ gỗ).
+- Thư viện block đồ nội thất của anh (sofa, giường, tủ, thiết bị vệ sinh); không dùng block lạ chưa soát.
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Mặt bằng bố trí đồ: đặt block, ghi tên phòng, diện tích | 1/50 | NT-DODUNG, NT-TEXT |
+| 2 | Mặt bằng trần: đường giật cấp, cao độ, đèn, hộp rèm, miệng gió | 1/50 | NT-TRAN, NT-DEN |
+| 3 | Mặt bằng lát sàn: điểm bắt đầu lát, hướng lát, ký hiệu vật liệu, nẹp chuyển | 1/50 | NT-SAN, NT-HATCH |
+| 4 | Mặt bằng điện nội thất: ổ cắm, công tắc, cao độ lắp, ghi chú theo đồ | 1/50 | NT-DIEN |
+| 5 | Bảng ký hiệu chung cho 4 mặt bằng | — | NT-TEXT |
+
+Lưu ý kỹ thuật:
+- Cả 4 mặt bằng dùng chung nền kiến trúc (xref hoặc block), không vẽ lại tường.
+- Cao độ lắp ổ cắm/công tắc ghi theo yêu cầu chủ nhà hoặc tiêu chuẩn dự án; không tự đặt số mặc định.
+
+## 4. Dàn trang
+- Mỗi tờ A3 một mặt bằng 1/50; nhà rộng thì tách tầng, giữ cùng tâm khung nhìn giữa các tờ để chồng được.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Đồ đặt đè cửa đi / hướng mở cửa
+- Trần giật cấp không khép kín, thiếu cao độ
+- Ổ cắm không khớp vị trí đồ sau khi đổi bố trí
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Bản vẽ kiến trúc – ký hiệu, trình bày (TCVN về bản vẽ xây dựng)
+- An toàn điện trong nhà ở
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Căn hộ 2 phòng ngủ 70 m² (anh cung cấp mặt bằng). Vẽ đủ 4 mặt bằng 1/50, mỗi mặt bằng 1 tờ A3.
+
+**Tiêu chí chấm:**
+- Đủ 4 mặt bằng, cùng nền
+- Đồ đúng kích thước thật, không đè lối đi
+- Trần có cao độ, đèn khớp bố trí
+- Điện khớp vị trí đồ
+
+## 8. Skill liên quan
+- `skill_tu_bep_tu_ao`
+- `skill_khai_trien_tuong`
+- `skill_bang_vat_lieu`
+- `skill_tran_thach_cao`

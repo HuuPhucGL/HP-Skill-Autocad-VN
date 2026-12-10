@@ -1,0 +1,12 @@
+# Checklist soát bản vẽ — Bản vẽ sản xuất tủ bếp, tủ áo
+
+- [ ] Đúng thông tin đầu vào đã hỏi; số GIẢ ĐỊNH có ghi chú rõ
+- [ ] Layer, nét, màu theo quy ước dự án; chữ Unicode có dấu
+- [ ] Kích thước đủ, khép kín, khớp giữa các hình
+- [ ] Tỷ lệ in đúng ghi trên tiêu đề hình
+- [ ] Ghi chú không đè hình, không bị lẹm khung nhìn
+- [ ] Page Setup đúng khổ, CTB, CenterPlot; đã in thử và xem PNG
+- [ ] Khoảng hở thiết bị theo catalogue
+- [ ] Chiều mở cánh ghi trên mặt đứng
+- [ ] Số tấm + cạnh dán trong bảng
+- [ ] Vị trí ống nước/ổ cắm thể hiện trên mặt đứng

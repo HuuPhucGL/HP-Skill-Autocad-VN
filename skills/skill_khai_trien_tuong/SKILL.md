@@ -1,0 +1,70 @@
+---
+name: skill_khai_trien_tuong
+description: Vẽ khai triển 4 vách từng phòng trong AutoCAD: ốp tường, vách trang trí, phào chỉ, ổ cắm công tắc, cao độ, vật liệu; kèm mặt bằng chỉ hướng nhìn A-B-C-D; dàn A3 và in thử. Dùng khi anh Phúc hoặc học viên gọi /skill_khai_trien_tuong, hoặc nói "khai triển tường", "khai triển nội thất", "vẽ vách trang trí", "mặt đứng nội thất", "khai triển phòng", kể cả khi không nhắc tên skill.
+---
+
+# Khai triển tường nội thất
+
+Ngày viết: 10/12/2026. Ngành: Nội thất. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Mặt bằng phòng |  | Có |
+| Cao trần hoàn thiện, cao độ sàn |  | Có |
+| Vật liệu ốp + kích thước tấm |  | Có |
+| Phào chỉ: mã, kích thước |  | Nên có |
+| Vị trí đồ, ổ cắm, công tắc | từ skill_noi_that_mat_bang | Nên có |
+
+## 2. Nguồn mẫu
+- Mẫu bản vẽ nội thất đã duyệt của anh/công ty (mặt bằng, khai triển, chi tiết đồ gỗ).
+- Catalogue tấm ốp, phào chỉ.
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Mặt bằng phòng + ký hiệu hướng nhìn A, B, C, D | 1/50 | NT-KYHIEU |
+| 2 | Khai triển từng vách: cửa, ô thoáng, ốp, phào, ổ cắm | 1/25 | NT-KHAITRIEN |
+| 3 | Chia tấm ốp, ghi kích thước tấm, đường ron | 1/25 | NT-HATCH |
+| 4 | Chi tiết mặt cắt vách ốp, phào | 1/5 | NT-CHITIET |
+
+## 4. Dàn trang
+- Mỗi tờ A3: mặt bằng nhỏ góc trên + 2 vách khai triển 1/25.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Chiều dài vách khai triển không khớp mặt bằng
+- Thiếu cửa/ô thoáng trên vách
+- Ký hiệu hướng nhìn ngược chiều
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Trình bày bản vẽ kiến trúc nội thất
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Phòng khách 4500x6000, cao trần 3000, vách tivi ốp gỗ (GIẢ ĐỊNH). Vẽ 4 vách khai triển.
+
+**Tiêu chí chấm:**
+- Chiều dài vách khớp mặt bằng
+- Chia tấm hợp lý
+- Cao độ đủ
+
+## 8. Skill liên quan
+- `skill_noi_that_mat_bang`
+- `skill_bang_vat_lieu`

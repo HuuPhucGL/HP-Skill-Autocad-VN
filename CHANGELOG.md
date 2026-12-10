@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.3 (10/12/2026)
+
+- **Thêm 64 skill ngành** (nội thất, cảnh quan, hạ tầng, thủy lợi, quy hoạch, địa chính, cơ khí, công nghiệp,
+  điện năng lượng, thi công, chuyên ngành nhỏ, kiến trúc chi tiết, kết cấu, MEP, PCCC, dạy học). Mỗi skill có
+  `SKILL.md` + `references/checklist.md`. Là khung quy trình, chưa vẽ thử trên bộ mẫu duyệt.
+
 ## 1.0.0-hp.2 (10/12/2026)
 
 - **Skill mới `skill_shop_nhom_kinh`:** vẽ shop cửa nhôm kính trong AutoCAD đang mở qua MCP: lấy profile

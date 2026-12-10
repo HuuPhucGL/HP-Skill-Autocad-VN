@@ -1,0 +1,68 @@
+---
+name: skill_co_khi_chi_tiet
+description: Vẽ bản vẽ chế tạo chi tiết cơ khí trong AutoCAD: hình chiếu (phép chiếu góc thứ nhất theo TCVN, ghi rõ), hình cắt, mặt cắt, kích thước, dung sai kích thước và hình học, độ nhám bề mặt, vật liệu, nhiệt luyện; khung tên A4/A3; in thử. Dùng khi anh Phúc hoặc học viên gọi /skill_co_khi_chi_tiet, hoặc nói "bản vẽ chi tiết cơ khí", "vẽ chi tiết máy", "dung sai", "độ nhám", "hình chiếu cơ khí", "bản vẽ chế tạo", kể cả khi không nhắc tên skill.
+---
+
+# Bản vẽ chi tiết cơ khí
+
+Ngày viết: 10/12/2026. Ngành: Cơ khí. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Hình dạng + kích thước chi tiết | bản phác, mẫu thật, file 3D | Có |
+| Vật liệu, nhiệt luyện, xử lý bề mặt |  | Có |
+| Yêu cầu dung sai, lắp ghép | kỹ sư thiết kế quyết định | Có |
+| Số lượng chế tạo |  | Nên có |
+
+## 2. Nguồn mẫu
+- Bản vẽ cơ khí mẫu đã duyệt của xưởng/công ty (khung tên, cách ghi dung sai, bảng kê).
+- Bảng dung sai lắp ghép tra từ tài liệu chuẩn (học viên tự tra, skill không ghi sẵn trị số).
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Chọn hình chiếu chính, số hình chiếu tối thiểu | 1:1, 1:2, 2:1 | CK-NETCOBAN |
+| 2 | Hình cắt, mặt cắt, hình trích | theo hình | CK-MATCAT, CK-HATCH |
+| 3 | Kích thước, dung sai, ký hiệu độ nhám, dung sai hình học | — | CK-DIM |
+| 4 | Yêu cầu kỹ thuật, khung tên (vật liệu, tỷ lệ, khối lượng) | — | CK-TEXT |
+
+## 4. Dàn trang
+- Khổ A4 đứng/A3 ngang theo độ lớn chi tiết; tỷ lệ ưu tiên dãy chuẩn.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Thiếu kích thước chế tạo / thừa kích thước khép kín
+- Ký hiệu độ nhám kiểu cũ lẫn kiểu mới
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Bản vẽ kỹ thuật – hình chiếu, hình cắt, ghi kích thước, dung sai, nhám (bộ TCVN/ISO tương ứng)
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Trục bậc 3 đoạn có rãnh then (kích thước giảng viên cấp). Vẽ A4.
+
+**Tiêu chí chấm:**
+- Đủ hình biểu diễn
+- Kích thước gia công được
+- Dung sai, nhám hợp lý
+
+## 8. Skill liên quan
+- `skill_co_khi_lap_rap`
+- `skill_ban_ma_bu_long`

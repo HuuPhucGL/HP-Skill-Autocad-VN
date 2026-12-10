@@ -1,0 +1,64 @@
+---
+name: skill_trien_khai_ton
+description: Vẽ hình khai triển tấm kim loại trong AutoCAD cho ống trụ cắt vát, cút nhiều đốt, phễu côn, chuyển tiếp vuông-tròn, theo phương pháp hình học; có tùy chọn bù chiều dày theo đường trung hòa do xưởng quy định; xuất bản vẽ cắt 1:1/DXF cho máy cắt. Dùng khi anh Phúc hoặc học viên gọi /skill_trien_khai_ton, hoặc nói "khai triển tôn", "khai triển ống", "phễu côn", "cút ống", "chuyển tiếp vuông tròn", "bản vẽ cắt tôn", kể cả khi không nhắc tên skill.
+---
+
+# Khai triển tấm (tôn, ống, phễu, cút)
+
+Ngày viết: 10/12/2026. Ngành: Cơ khí – gò hàn. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Hình dạng + kích thước chi tiết |  | Có |
+| Chiều dày tôn, quy tắc bù đường trung hòa | xưởng quy định | Có |
+| Mép nối, mép gấp |  | Nên có |
+
+## 2. Nguồn mẫu
+- Bản khai triển mẫu xưởng đã dùng đúng (để đối chiếu cách bù).
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Vẽ hình chiếu chi tiết | 1:1–1:10 | KH-HINHCHIEU |
+| 2 | Chia đường sinh, dựng khai triển (LISP tính điểm) | 1:1 | KH-KHAITRIEN |
+| 3 | Thêm mép nối, đánh dấu đường gấp | 1:1 | KH-MEP |
+| 4 | Xuất DXF đường cắt riêng 1 layer | 1:1 | KH-CAT |
+
+## 4. Dàn trang
+- Bản cắt 1:1 xuất DXF; bản in A3 thu nhỏ có kích thước.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Không bù chiều dày → lắp không khít
+- Chia đường sinh quá thưa
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Không có tiêu chuẩn bắt buộc; theo quy định xưởng
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Phễu côn lệch tâm D600/D200, cao 400, tôn 2 mm.
+
+**Tiêu chí chấm:**
+- Khai triển khép kín
+- Kiểm bằng cách cuộn mô hình giấy
+
+## 8. Skill liên quan
+- `skill_co_khi_chi_tiet`

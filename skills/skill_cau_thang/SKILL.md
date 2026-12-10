@@ -1,0 +1,65 @@
+---
+name: skill_cau_thang
+description: Vẽ chi tiết cầu thang trong AutoCAD: mặt bằng các tầng, mặt cắt dọc thang, chia bậc (cao, rộng bậc tính từ cao tầng và số bậc anh chốt), chiếu nghỉ, lan can tay vịn, chi tiết mũi bậc; dàn A3 1/25–1/5. Dùng khi anh Phúc hoặc học viên gọi /skill_cau_thang, hoặc nói "vẽ cầu thang", "chi tiết cầu thang", "chia bậc thang", "lan can tay vịn", "mặt cắt cầu thang", kể cả khi không nhắc tên skill.
+---
+
+# Chi tiết cầu thang
+
+Ngày viết: 10/12/2026. Ngành: Kiến trúc chi tiết. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Cao tầng hoàn thiện |  | Có |
+| Kiểu thang, bề rộng vế, số bậc | anh chốt | Có |
+| Vật liệu bậc, lan can |  | Có |
+
+## 2. Nguồn mẫu
+- Bộ bản vẽ mẫu đã duyệt của anh; file mẫu `261106 - Mau KT A3 150.dwt` (Layout A3, style Annotative, khung tên GH.A3).
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Mặt bằng thang từng tầng, mũi tên lên, số bậc | 1/25 | KT-THANG |
+| 2 | Mặt cắt dọc: bậc, chiếu nghỉ, dầm thang, cao độ | 1/25 | KT-MATCAT |
+| 3 | Lan can, tay vịn: mặt đứng + chi tiết | 1/10 | KT-LANCAN |
+| 4 | Chi tiết mũi bậc, chân lan can | 1/5 | KT-CHITIET |
+
+## 4. Dàn trang
+- 1–2 tờ A3.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Tổng chiều cao bậc ≠ cao tầng
+- Đụng đầu dưới dầm/sàn tầng trên
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Kích thước bậc, lan can an toàn (quy chuẩn nhà ở)
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Thang chữ U, cao tầng 3600 (số bậc giảng viên chốt).
+
+**Tiêu chí chấm:**
+- Chia bậc khớp cao tầng
+- Kiểm tra khoảng thông thủy đầu
+
+## 8. Skill liên quan
+- `hp-kien-truc`
+- `skill_ket_cau_thep_gia_cong`

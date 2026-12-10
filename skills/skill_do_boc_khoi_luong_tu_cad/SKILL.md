@@ -1,0 +1,66 @@
+---
+name: skill_do_boc_khoi_luong_tu_cad
+description: Đo bóc khối lượng từ bản vẽ AutoCAD bằng LISP/MCP: đếm block, đo chiều dài polyline theo layer, diện tích hatch/polyline kín, trừ ô cửa; xuất Excel có công thức, diễn giải từng dòng, làm tròn 2 số lẻ; hỏi định mức trước khi tính. Dùng khi anh Phúc hoặc học viên gọi /skill_do_boc_khoi_luong_tu_cad, hoặc nói "bóc khối lượng từ cad", "đo bóc khối lượng", "đếm block", "tính diện tích từ bản vẽ", "xuất khối lượng excel", kể cả khi không nhắc tên skill.
+---
+
+# Đo bóc khối lượng trực tiếp từ bản vẽ
+
+Ngày viết: 10/12/2026. Ngành: Dự toán. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+
+## 0. Nguyên tắc
+- Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.
+- File .dwg khác (bản mẫu, bản cũ) chỉ đọc bằng `accoreconsole` trên **bản sao**, gọi từ PowerShell (không gọi từ Bash). Có sẵn script: `skill_shop_nhom_kinh/scripts/khao_sat_dwg.lsp`, `tach_block.ps1`, `chay_accore.ps1`.
+- **Không bịa** số hiệu tiêu chuẩn, điều khoản, khoảng cách bố trí, định mức, đơn giá, tiết diện, thông số thiết bị. Thiếu thì hỏi; số giả định phải ghi rõ "GIẢ ĐỊNH" trên bản vẽ và trong báo cáo.
+- Không lưu đè, không xóa bản vẽ gốc; nhắc lưu tên `YYMMDD - Tên dự án - Địa chỉ`.
+- Đơn vị mm, vẽ 1:1 trong Model. Chữ font Unicode (Arial/Times New Roman), có dấu đầy đủ. Lời nhắc AutoCAD không dấu.
+- Kích thước tự thêm: `ScaleFactor = 1`, cao chữ = 2.5 mm × mẫu số tỷ lệ viewport. Ghi chú dùng `vla-AddText` (căn trái), đặt ngoài hình.
+
+## 1. Hỏi trước khi vẽ
+| Mục | Ví dụ / ghi chú | Bắt buộc |
+|---|---|---|
+| Bản vẽ (bản sao) + quy ước layer |  | Có |
+| Phạm vi bóc, hạng mục |  | Có |
+| Định mức áp dụng | hỏi anh, không tự giả định | Có |
+
+## 2. Nguồn mẫu
+- Mẫu Excel dự toán của anh (khi có); skill `hp-du-toan`, `hp-revit-boc-khoi-luong` để đối chiếu cách trình bày.
+- Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
+
+## 3. Quy trình vẽ
+| Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
+|---|---|---|---|
+| 1 | Khảo sát layer, block (khao_sat_dwg.lsp) | — | — |
+| 2 | Đếm/đo theo layer, xuất CSV | — | — |
+| 3 | Excel: mỗi hạng mục có diễn giải, phần trừ, công thức | — | — |
+| 4 | Đánh dấu trên bản vẽ vùng đã bóc (màu tạm, layer riêng) | — | BT-DANHDAU |
+
+## 4. Dàn trang
+- Không cần dàn trang; xuất Excel + PDF đánh dấu vùng bóc.
+- Page Setup: `DWG To PDF.pc3`, khổ `ISO_full_bleed_A3_(420.00_x_297.00_MM)` (khổ khác ghi rõ), PlotType Layout, 1:1, mm, CTB của dự án, **CenterPlot = true**.
+- Đặt viewport: `vla-AddPViewport` → `ZOOM E` ở PSPACE → `MSpace = true` → `ActivePViewport` → `ZoomCenter` → `CustomScale` → về PSPACE → `DisplayLocked = true`.
+- Khung tên: dùng khung của anh/khách khi có; chưa có thì hỏi, không tự vẽ khung mới.
+
+## 5. Kiểm chứng
+- In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
+- Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.
+
+Lỗi hay gặp của ngành:
+- Đếm block lồng sai
+- Polyline không kín → diện tích sai
+
+## 6. Tiêu chuẩn tham khảo (chủ đề)
+- Đo bóc khối lượng xây dựng (cần kiểm tra văn bản hướng dẫn hiện hành)
+
+**Cần kiểm tra số hiệu và hiệu lực văn bản trước khi đưa vào hồ sơ.** Skill không tự ghi số hiệu hay con số trích từ tiêu chuẩn.
+
+## 7. Bài tập cho học viên
+**Đề (số liệu GIẢ ĐỊNH để luyện tập):** Bóc tường xây + diện tích trát cho tầng 1 nhà phố bài tập.
+
+**Tiêu chí chấm:**
+- Có diễn giải + phần trừ
+- Công thức, không số cứng
+- Kiểm chứng ngẫu nhiên bằng số đo độc lập
+
+## 8. Skill liên quan
+- `hp-du-toan`
+- `skill_hoan_cong`
