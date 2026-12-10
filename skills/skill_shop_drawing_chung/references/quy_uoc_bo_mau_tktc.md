@@ -1,6 +1,7 @@
 # Quy ước trình bày học từ bộ hồ sơ TKTC mẫu (công trình trường học, đã thẩm tra)
 
 Ngày học: 10/12/2026. Nguồn: 34 file .dwg (KT 14, KC 7, Điện 3, Nước 6, TBA 2), khảo sát trên bản sao, in thử 118 tờ.
+3 file kết cấu không mở trực tiếp được (AutoCAD chạy ngầm báo lỗi khi mở): đã đọc qua xref được bảng layer, kiểu chữ, kiểu kích thước — cùng quy ước với 4 file kết cấu còn lại (kiểu kích thước đặt tên theo tỷ lệ: TL25, TL100, L50...); phần hình nằm trong Layout nên không đọc được.
 Số liệu dưới đây là **thống kê thực tế từ bộ mẫu**, không phải trích tiêu chuẩn. Tên dự án, khung tên, đơn vị thiết kế không chép vào skill.
 
 ## 1. Cách dàn tờ
