@@ -28,6 +28,7 @@ Ngày viết: 10/12/2026. Ngành: Thủy lợi. Trạng thái: **đã vẽ thử
 - Phần mềm chuyên dụng (Civil 3D, Nova…) nếu dự án dùng: skill chỉ vẽ/trình bày trong AutoCAD, tính toán thiết kế lấy từ kỹ sư phụ trách.
 - Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
 
+- Quy ước trình bày học từ bộ hồ sơ TKTC thật (tỷ lệ, chữ, kích thước, hatch, thứ tự tờ theo bộ môn): `skill_shop_drawing_chung/references/quy_uoc_bo_mau_tktc.md`. Đọc trước khi dàn trang để bản vẽ ra giống hồ sơ thực tế.
 ## 3. Quy trình vẽ
 | Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
 |---|---|---|---|

@@ -188,7 +188,11 @@ class Doc:
                     self.line(pt[0], pt[1], (x0 - 1 * s) if ben == "phai" else (x0 + w), yb, "TEXT"); self.circ(pt[0], pt[1], 0.5 * s, "TEXT")
                     y = yb - 5 * s
         if c.get("chu_giai"): self._ve_chu_giai(c["b"][2] - c["ox"] + 10 * s, c["b"][3] - c["oy"])
-        b = c["b"]; self.txt(b[0] - c["ox"], b[1] - c["oy"] - 9 * s, c["ten"] + {"bang": "", "trac": "", "sodo": " - KHÔNG TỶ LỆ"}.get(c["loai"], " - TL 1/%g" % s), 4)
+        # Ten hinh theo bo mau TKTC: chu hoa, canh giua duoi hinh, gach chan, dong duoi ghi TL
+        b = c["b"]; ten = c["ten"].upper(); tl = {"bang": "", "trac": "", "sodo": "KHÔNG TỶ LỆ"}.get(c["loai"], "TL: 1/%g" % s)
+        xm = (b[0] + b[2]) / 2 - c["ox"]; w1 = len(ten) * 0.8 * 3.5 * s; yt = b[1] - c["oy"] - 8 * s
+        self.txt(xm - w1 / 2, yt, ten, 3.5); self.line(xm - w1 / 2, yt - 1.2 * s, xm + w1 / 2, yt - 1.2 * s, "TEXT")
+        if tl: self.txt(xm - len(tl) * 0.8 * 2.5 * s / 2, yt - 5 * s, tl, 2.5)
     # ---------- dan trang + in ----------
     def ket_thuc(self, thu_muc, ten_file):
         loi = []

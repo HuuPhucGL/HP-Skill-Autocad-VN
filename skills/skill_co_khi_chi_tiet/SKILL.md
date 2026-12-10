@@ -28,6 +28,7 @@ Ngày viết: 10/12/2026. Ngành: Cơ khí. Trạng thái: **đã vẽ thử và
 - Bảng dung sai lắp ghép tra từ tài liệu chuẩn (học viên tự tra, skill không ghi sẵn trị số).
 - Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
 
+- Quy ước trình bày học từ bộ hồ sơ TKTC thật (tỷ lệ, chữ, kích thước, hatch, thứ tự tờ theo bộ môn): `skill_shop_drawing_chung/references/quy_uoc_bo_mau_tktc.md`. Đọc trước khi dàn trang để bản vẽ ra giống hồ sơ thực tế.
 ## 3. Quy trình vẽ
 | Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
 |---|---|---|---|
