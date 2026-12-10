@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.2 (10/12/2026)
+
+- **Skill mới `skill_shop_nhom_kinh`:** vẽ shop cửa nhôm kính trong AutoCAD đang mở qua MCP: lấy profile
+  thật từ bản shop đã duyệt (accoreconsole trên bản sao), ghép vào mặt cắt đứng/ngang 1/5, mặt đứng 1/25
+  theo kích thước profile, dàn 1 trang Layout A3, in thử PDF để kiểm chứng. Kèm 5 script trong `scripts/`.
+
 ## 1.0.0-hp.1 (05/11/2026): bản sửa đổi của Nguyễn Hữu Phúc
 
 Sửa đổi từ bản gốc 1.0.0 (xem NOTICE). Mọi file `.py` và `.md` của bộ skill đều đã bị đổi

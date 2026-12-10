@@ -36,6 +36,7 @@ Chi tiết: [quy định riêng](skills/hp-quy-trinh-ho-so/references/quy-dinh-r
 | `hp-soat-ban-ve` | Soát tự động, bằng mắt và kỹ thuật |
 | `hp-du-toan` | Dự toán Excel lấy khối lượng từ bản vẽ |
 | `hp-xuat-autocad` | Chuyển DXF sang DWG, xuất PDF |
+| `skill_shop_nhom_kinh` | Shop cửa nhôm kính: mặt đứng 1/25, mặt cắt 1/5 ghép profile thật từ bản shop đã duyệt, dàn 1 trang A3, in thử kiểm chứng |
 
 Kèm 5 agent, 3 lệnh (`/ho-so-moi`, `/soat-ban-ve`, `/xuat-dwg`), 4 công cụ trong `tools/`, thư viện
 Python `hpcad` và bộ mẫu `examples/nha_pho_5x18m`.
