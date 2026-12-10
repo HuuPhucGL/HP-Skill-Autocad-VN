@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.5 (10/12/2026)
+
+- **Vẽ thử và in kiểm chứng toàn bộ 64 skill ngành** bằng AutoCAD chạy ngầm (79 tờ A3, số liệu GIẢ ĐỊNH):
+  mỗi skill có `vi_du/*_ban_ve_mau.pdf` và `scripts/ban_ve_mau.py` để chạy lại.
+- **Thư viện vẽ chung** `skill_shop_drawing_chung/scripts/thu_vien/`: hatch vật liệu, nét, cao độ, trục, ký hiệu mặt cắt,
+  ký hiệu thiết bị + bảng ký hiệu, ghi chú tự xếp, bảng tự giãn cột, tự xếp hình lên A3, in PDF; tự soát hình vượt khổ,
+  thiếu kích thước/hatch/ghi chú, chữ chồng chữ, chữ/ký hiệu đè ký hiệu hoặc đường kích thước.
+
 ## 1.0.0-hp.4 (10/12/2026)
 
 - **Rà chuẩn xuất bản vẽ kỹ thuật cho 65 skill** (`tools/do_chuan_skill.py`, 12 tiêu chí): thêm mục 3b

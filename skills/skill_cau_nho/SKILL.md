@@ -5,7 +5,7 @@ description: Vẽ bản vẽ bố trí chung và chi tiết cầu bản nhịp n
 
 # Cầu bản, cống chui, công trình nhỏ trên tuyến
 
-Ngày viết: 10/12/2026. Ngành: Hạ tầng giao thông. Trạng thái: **khung quy trình, chưa vẽ thử trên bộ mẫu duyệt** (skill_cau_thang đã chạy thử ngầm 10/12/2026 với số liệu giả định) — khi có bộ mẫu, chạy thử và bổ sung bài học vào mục 3.
+Ngày viết: 10/12/2026. Ngành: Hạ tầng giao thông. Trạng thái: **đã vẽ thử và in kiểm chứng 10/12/2026 với số liệu GIẢ ĐỊNH** — bản vẽ mẫu: `vi_du/` (PDF), chạy lại: `scripts/ban_ve_mau.py` (thư viện chung ở `skill_shop_drawing_chung/scripts/thu_vien/`). Khi có bộ mẫu duyệt của dự án: thay số liệu, quy ước layer/khung tên theo mẫu và chạy lại.
 
 ## 0. Nguyên tắc
 - Vẽ trong AutoCAD đang mở **chỉ khi anh/học viên cho phép trong phiên đó**, qua MCP `hp-mcp-autocad` (ToolSearch "autocad" để nạp). Không điều khiển chuột/bàn phím.

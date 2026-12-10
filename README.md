@@ -43,7 +43,7 @@ Python `hpcad` và bộ mẫu `examples/nha_pho_5x18m`.
 
 ## Skill ngành (64 skill, 10/12/2026)
 
-Khung quy trình theo mẫu `skill_shop_nhom_kinh`: hỏi đầu vào, lấy mẫu đã duyệt, vẽ, dàn A3, in thử kiểm chứng, bài tập học viên. **Chưa vẽ thử trên bộ mẫu duyệt** — dùng bộ mẫu của bạn để chạy và bổ sung. Không ghi sẵn số hiệu tiêu chuẩn hay con số bố trí: luôn kiểm tra văn bản hiện hành.
+Khung quy trình theo mẫu `skill_shop_nhom_kinh`: hỏi đầu vào, lấy mẫu đã duyệt, vẽ, dàn A3, in thử kiểm chứng, bài tập học viên. **Đã vẽ thử và in kiểm chứng 10/12/2026** (bản vẽ mẫu trong `vi_du/` của từng skill, số liệu giả định) — thay bằng bộ mẫu duyệt của bạn để dùng thật. Không ghi sẵn số hiệu tiêu chuẩn hay con số bố trí: luôn kiểm tra văn bản hiện hành.
 
 **Nội thất, cảnh quan** (8)
 
