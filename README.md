@@ -31,6 +31,7 @@ Chi tiết: [quy định riêng](skills/hp-quy-trinh-ho-so/references/quy-dinh-r
 | `hp-quy-trinh-ho-so` | Điều phối 11 bước, điểm kiểm tra, bàn giao |
 | `hp-kien-truc` | Mặt bằng, mặt đứng, mặt cắt, khai triển, lát gạch, trần, chống thấm |
 | `hp-ket-cau` | Móng, dầm sàn, chi tiết thép, bảng thống kê thép |
+| `skill-hp-ket-cau-xd` | Hồ sơ kết cấu BTCT nhà phố theo bản vẽ kết cấu mẫu: móng, cọc, đài, giằng, cột, dầm, sàn, hố thang máy, bể phốt, thang bộ, lanh tô, thép sàn; vẽ ngầm bằng accoreconsole, A3, đã vẽ thử 11 tờ |
 | `hp-co-dien` | Điện nước, sơ đồ nguyên lý, bảng ký hiệu |
 | `hp-bo-cuc-to-giay` | Lưới ô trong Model, Layout A3, Viewport nhiều tỷ lệ |
 | `hp-soat-ban-ve` | Soát tự động, bằng mắt và kỹ thuật |
