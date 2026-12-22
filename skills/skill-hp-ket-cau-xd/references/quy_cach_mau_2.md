@@ -56,7 +56,7 @@ Chiều dài nối, móc, lớp bảo vệ phải lấy theo kỹ sư kết cấ
 Tĩnh tải, hoạt tải · cấp bê tông từng cấu kiện, bê tông lót · nhóm thép theo đường kính, **đủ mọi Ø** · lớp bảo vệ · neo, nối, tỷ lệ nối trên một mặt cắt · móc đai · đai gia cường chỗ dầm phụ gác dầm chính · gia cường lỗ sàn · râu thép chờ liên kết tường–cột · trụ, giằng tường dài · độ vồng cốp pha · quan trắc lún · danh mục tiêu chuẩn (**cần kiểm tra hiệu lực từng số hiệu**, không chép từ mẫu).
 
 ## 7. Block trong thư viện HP-LIB
-`HP-LIB-KC-KetCau.dwg` (18 block, chỉ có trên máy anh Phúc, không kèm repo), gọi bằng `HPTV`. Ngoài block ở mục 4, 5: `KC_KYHIEU_TRUC`, `KC_KYHIEU_CAO_DO_TRAI/PHAI/DON/CAT`, `KC_KYHIEU_SO_HIEU_THEP`, `KC_COT_DAC`, `KC_THEP_CHAM_D20/D25`. Block `KC_BTK_*` và số hiệu thép vẽ theo mm giấy: nhân mẫu số tỷ lệ khi chèn trong Model.
+`HP-LIB-KC-KetCau.dwg` (18 block, chỉ có trên máy anh Phúc, không kèm repo), gọi bằng `HPTV`. Ngoài block ở mục 4, 5: `KC_KYHIEU_TRUC`, `KC_KYHIEU_CAO_DO_TRAI/PHAI/DON/CAT`, `KC_KYHIEU_SO_HIEU_THEP`, `KC_COT_DAC`, `KC_THEP_CHAM_D20/D25`. Block `KC_BTK_*` và số hiệu thép vẽ theo mm giấy: nhân mẫu số tỷ lệ khi chèn trong Model. Mọi block thư viện đã mang đơn vị mm (22/12/2026), bản vẽ đích đặt `INSUNITS = 4`; quy tắc đầy đủ ở `skill-hp-kien-truc-xd/references/block_thu_vien.md`.
 
 ## 8. Lỗi của mẫu, không lặp lại
 | Lỗi | Cách tránh |

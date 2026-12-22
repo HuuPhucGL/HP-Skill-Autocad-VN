@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.8 (22/12/2026)
+
+- `skill-hp-kien-truc-xd`, `skill-hp-ket-cau-xd`: thêm quy tắc đơn vị block (mã 70 của BLOCK_RECORD phải là mm, nếu không
+  AutoCAD nhân 25,4 khi chèn), cách nhận ra block vẽ bằng cm, bước kiểm khi thêm block mới vào thư viện.
+
 ## 1.0.0-hp.7 (22/12/2026)
 
 - **Skill mới `skill-hp-kien-truc-xd`:** quy cách triển khai trọn bộ kiến trúc nhà phố, đo từ bộ mẫu 79 tờ: danh mục tờ,

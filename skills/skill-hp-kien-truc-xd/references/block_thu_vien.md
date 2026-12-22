@@ -11,6 +11,12 @@ File `HP-LIB-MT-MauTrienKhai.dwg` (271 block) chỉ có trên máy anh Phúc, **
 - Một số block mang kích thước lạ so với đồ thật (`VS_MT_LAVABO_MB`, `_2`, `_3`): đo lại trước khi dùng.
 - Cửa lấy đúng bộ ba MB + MD + MC cùng loại, cùng bề dày tường.
 
+## Đơn vị block (bắt buộc)
+- Từ 22/12/2026 mọi block trong 10 file HP-LIB mang đơn vị **mm**: chèn vào bản vẽ mm với tỷ lệ 1 là đúng, không bị nhân 25,4. Bản vẽ đích phải có `INSUNITS = 4`.
+- **Bộ `TONKIN` (267 block) vẽ theo cm**: chèn tỷ lệ **10**. Vài ký hiệu cây, sofa, công nhân trong tên có kích thước rất nhỏ (vd `15x23`) cũng không phải cỡ thật: so kích thước trong tên block với đồ thật rồi mới chèn.
+- Bản vẽ cũ đã chèn block trước ngày trên vẫn giữ tỷ lệ cũ, không tự đổi. File cũ đã có định nghĩa trùng tên thì AutoCAD dùng định nghĩa có sẵn trong file: kiểm lại kích thước sau khi chèn.
+- Thêm block mới vào thư viện: mã 70 của BLOCK_RECORD phải là 4 (mm), rồi chèn thử vào file trống và kiểm tỷ lệ X = 1. Đổi mã này chỉ đổi nhãn đơn vị, không đổi hình; block vẽ bằng cm, m, inch thì phải phóng hình.
+
 ## Danh sách
 ### Ký hiệu (9)
 `KH_MT_CAO_DO_MB_1052x318`, `KH_MT_CAO_DO_MC_27x8*`, `KH_MT_CAO_DO_MC_2_27x8*`, `KH_MT_DAY_CHO_197x393`, `KH_MT_GACH_DINH_VI_2_403x403`, `KH_MT_GACH_DINH_VI_425x425`, `KH_MT_GACH_DINH_VI_600x300_725x425`, `KH_MT_KY_HIEU_CAT_29x18*`, `KH_MT_TRUC_1053x1053`
