@@ -125,6 +125,7 @@ Thiết bị: `BON-CAU`, `LAVABO`, `VOI-SEN`, `BON-TAM`, `PHEU-THU`, `BEP-NAU`, 
 
 ## Tra cứu
 
+- Bộ tờ và cách trình bày nhà phố theo bộ mẫu TKKT: skill `skill-hp-kien-truc-xd`.
 - [Quy chuẩn lớp, cỡ chữ, dimstyle, khung tên](references/quy-chuan-ban-ve-tcvn.md)
 - [Chi tiết cấu tạo thực chiến](references/chi-tiet-cau-tao-thuc-te.md)
 - Bố cục tờ giấy: skill `hp-bo-cuc-to-giay`. Soát: skill `hp-soat-ban-ve`.

@@ -1,6 +1,6 @@
 ---
 name: skill-hp-ket-cau-xd
-description: Triển khai hồ sơ bản vẽ kết cấu bê tông cốt thép nhà phố / nhà ở trong AutoCAD theo quy cách bản vẽ kết cấu mẫu của anh Phúc (BV KẾT CẤU MẪU.dwg) - mặt bằng móng, định vị cọc, chi tiết đài, giằng, cọc khoan nhồi, hố thang máy, mặt bằng và chi tiết cột, dầm chống thấm, dầm sàn từng tầng, chi tiết dầm, bể phốt, ghi chú vật liệu, thống kê thép; vẽ ngầm bằng accoreconsole, dàn Layout A3, in PDF, tự kiểm. Chỉ vẽ theo kết quả tính của kỹ sư, không tự tính. Dùng khi anh Phúc gọi /skill-hp-ket-cau-xd, hoặc nói "triển khai kết cấu", "vẽ hồ sơ kết cấu", "bản vẽ kết cấu nhà phố", "bộ KC", "vẽ theo mẫu kết cấu", "chi tiết móng cột dầm sàn", kể cả khi không nhắc tên skill.
+description: Triển khai hồ sơ bản vẽ kết cấu bê tông cốt thép nhà phố / nhà ở trong AutoCAD theo quy cách bản vẽ kết cấu mẫu của anh Phúc (BV KẾT CẤU MẪU.dwg) - mặt bằng móng, móng băng, định vị cọc, chi tiết đài, giằng, cọc khoan nhồi, hố thang máy, mặt bằng và chi tiết cột, dầm chống thấm, dầm sàn từng tầng, chi tiết dầm, bể phốt, ghi chú vật liệu, thống kê thép; vẽ ngầm bằng accoreconsole, dàn Layout A3, in PDF, tự kiểm. Chỉ vẽ theo kết quả tính của kỹ sư, không tự tính. Dùng khi anh Phúc gọi /skill-hp-ket-cau-xd, hoặc nói "triển khai kết cấu", "vẽ hồ sơ kết cấu", "bản vẽ kết cấu nhà phố", "bộ KC", "vẽ theo mẫu kết cấu", "chi tiết móng cột dầm sàn", "móng băng", "thống kê thép", "bản vẽ lanh tô", kể cả khi không nhắc tên skill.
 ---
 
 # Hồ sơ kết cấu BTCT nhà phố theo bản mẫu
@@ -10,6 +10,7 @@ Ngày viết: 17/12/2026. Nguồn quy cách: `D:\ONLINE BUSINESS\DỰ ÁN TOOLS 
 | Cần gì | Đọc file |
 |---|---|
 | Quy cách rút từ mẫu: tờ, tỷ lệ, layer, chữ, cách vẽ từng cấu kiện, lỗi của mẫu | `references/quy_cach_mau.md` |
+| Mẫu 2: **móng băng**, thép sàn 2 lớp, dầm dài cắt đoạn, lanh tô, thang, **bảng thống kê thép**, khung ghi chú chung, block HP-LIB | `references/quy_cach_mau_2.md` |
 | Số liệu phải hỏi trước khi vẽ | `references/so_lieu_dau_vao.md` |
 | Danh sách tự kiểm | `references/tu_kiem.md` |
 | Vẽ bằng script | `scripts/khung_ve.py` (lõi), `scripts/hinh_ket_cau.py` (móng, cọc, cột, dầm), `scripts/hinh_bo_sung.py` (hố thang máy, bể phốt, thang, lanh tô, thép sàn, dầm gia cường gối) |
@@ -52,7 +53,7 @@ Thứ tự nhóm theo mẫu. Đánh số KC-xx và các tờ đánh dấu (*) l�
 | | Chi tiết thang bộ, lanh tô (*) | `thang_bo` (mỗi vế 1 lần), `mb_thang`; `lanh_to` |
 | cuối | Bảng thống kê thép (*) | `bang_thep` |
 
-Mỗi nhóm mở đầu bằng tờ mặt bằng, theo sau là chi tiết. Móng khác cọc nhồi (móng băng, cọc ép): giữ cách trình bày, nội dung theo kỹ sư.
+Mỗi nhóm mở đầu bằng tờ mặt bằng, theo sau là chi tiết. **Chọn mẫu:** cọc nhồi, thang máy, bể phốt theo mẫu 1; móng băng, thép sàn, lanh tô, thống kê thép theo mẫu 2 (thứ tự tờ, cách đặt tên dầm `D1-1` ở `quy_cach_mau_2.md` mục 1, 3). Script chưa có hàm vẽ móng băng và thép sàn tách 2 lớp: vẽ bằng hàm lõi. Cọc ép: giữ cách trình bày, nội dung theo kỹ sư.
 
 ## 3. Dùng script
 ```python
@@ -88,4 +89,4 @@ dwg, pdf, loi = b.xuat(r"<dự án>\02-Ban ve CAD", "261217 - Ten - Dia chi")
 - Kích thước hẹp (100, 110, 220 ở tỷ lệ nhỏ): số có thể chạm đường gióng, kéo tay hoặc bỏ bớt lớp dim.
 
 ## 6. Skill liên quan
-`skill_mong_coc`, `skill_san_dam_thep` (bản chung, có thống kê thép Excel; khác nhau thì **theo skill này** vì có mẫu của anh) · `skill_cau_thang` · `skill_be_nuoc_ham` · `hp-kct-nha-xuong`, `skill_ket_cau_thep` (kết cấu thép, không dùng cho BTCT) · `hp-cad-tach-bo-mon` (tách phần KC từ file tổng) · `hp-gia-long` (khi anh yêu cầu chuẩn Gia Long thì theo skill đó).
+`skill-hp-kien-truc-xd` (bộ kiến trúc cùng công trình: trục, cao độ, chiều dày bản thang phải khớp) · `skill_mong_coc`, `skill_san_dam_thep` (bản chung, có thống kê thép Excel; khác nhau thì **theo skill này** vì có mẫu của anh) · `skill_cau_thang` · `skill_be_nuoc_ham` · `hp-kct-nha-xuong`, `skill_ket_cau_thep` (kết cấu thép, không dùng cho BTCT) · `hp-cad-tach-bo-mon` (tách phần KC từ file tổng) · `hp-gia-long` (khi anh yêu cầu chuẩn Gia Long thì theo skill đó).

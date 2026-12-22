@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.7 (22/12/2026)
+
+- **Skill mới `skill-hp-kien-truc-xd`:** quy cách triển khai trọn bộ kiến trúc nhà phố, đo từ bộ mẫu 79 tờ: danh mục tờ,
+  tỷ lệ, cỡ chữ, dim, cách vẽ từng loại tờ, danh mục 271 block, lỗi cần tránh, danh sách tự kiểm. Chưa vẽ thử trọn bộ.
+- **`skill-hp-ket-cau-xd` thêm mẫu 2** (`references/quy_cach_mau_2.md`), đo từ bộ mẫu 36 tờ: móng băng, thép sàn 2 lớp,
+  dầm dài cắt đoạn, lanh tô, thang, bảng thống kê thép, khung ghi chú chung.
+- Không kèm bản vẽ mẫu và file thư viện block.
+
 ## 1.0.0-hp.6 (10/12/2026)
 
 - **Kiểm thử thật các tính năng ngoài bản vẽ:** Excel có công thức cho 9 skill (kiểm bằng Excel thật: 18/18 ô đúng);
