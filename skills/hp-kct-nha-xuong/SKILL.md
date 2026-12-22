@@ -90,6 +90,9 @@ Tỷ lệ mẫu: mặt bằng 1/400–1/500, mặt đứng/mặt cắt khung 1/2
 - Xếp lưới theo khung bao đo **sau** khi quy 1:1; xếp theo kích thước cũ thì chi tiết chồng nhau.
 - ZOOM Extents bị xa: tìm hatch lỗi biên nằm trong block lồng nhau (lớn gấp nhiều lần phần còn lại của block).
 - `entdel` không xóa được đối tượng trong định nghĩa block; chuyển sang layer đóng băng bằng `entmod`, rồi REGENALL.
+- Chữ Annotative trong block phải có đủ tỷ lệ gốc của chi tiết. `-OBJECTSCALE` thiếu tỷ lệ này thì chữ in nhỏ đi đúng
+  bằng hệ số tỷ lệ. Kiểm: đặt `CANNOSCALE` = tỷ lệ gốc, đọc mã 40 của chữ, phải bằng cỡ chữ giấy × hệ số tỷ lệ.
+- So số đối tượng từng block với danh sách nguồn: hai ô kề nhau cùng nhận một nhóm nét thì block tạo sau bị thiếu.
 - Trước khi giao: AUDIT, đếm block, tìm block rỗng / xref / style SHX / chữ TCVN3, đối chiếu tên với danh mục,
   chèn thử mỗi nhóm một chi tiết.
 
