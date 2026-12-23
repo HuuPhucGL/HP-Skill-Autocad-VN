@@ -1,5 +1,14 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.10 (23/12/2026)
+
+- **Trình bày cả Model và Layout từ một hình gốc:** mỗi tờ có vùng in A3 trong Model, Layout nhìn vào chính vùng đó.
+  `skill-hp-ket-cau-xd/scripts/khung_ve.py` in PDF bằng cả hai cách, tờ nhiều tỷ lệ tự chồng thành một trang.
+- **LISP mới `skill_shop_drawing_chung/scripts/hp_model_layout.lsp`:** `HPVUNG`, `HPVUNGLAY`, `HPVUNGIN`.
+- Quy trình của `skill-hp-kien-truc-xd`, `skill-hp-ket-cau-xd` mặc định làm cả hai, không hỏi lại.
+- **Sửa lỗi:** `hinh_ket_cau.py` ghi cứng đường dẫn máy tác giả nên máy khác không chạy được; thêm biến môi trường `HP_DWT`.
+- Thử ngầm trên AutoCAD 2023 với 11 tờ số liệu giả định; chưa thử trên AutoCAD có giao diện.
+
 ## 1.0.0-hp.9 (23/12/2026)
 
 - **26 skill thêm `references/ho_so_mau_cong_cong.md`**, rút từ một bộ hồ sơ thiết kế thi công công trình công cộng nhiều khối:

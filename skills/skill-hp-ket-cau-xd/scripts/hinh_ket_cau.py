@@ -7,7 +7,7 @@ import os
 import sys
 
 # Them thu muc scripts vao sys.path de import khung_ve khi chay doc lap
-_SCRIPTS_DIR = r"C:\Users\ADMIN\.claude\skills\skill-hp-ket-cau-xd\scripts"
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 

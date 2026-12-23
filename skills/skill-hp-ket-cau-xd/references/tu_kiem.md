@@ -19,6 +19,7 @@
 - [ ] Tỷ lệ ghi trên tờ = tỷ lệ viewport.
 - [ ] Vùng khung tên bên phải để trống; file không có block `GH.A3`.
 - [ ] Chữ Arial có dấu đúng, không đè hình, dim.
+- [ ] In từ Model và in từ Layout ra giống nhau (hình, cỡ chữ, tỷ lệ).
 - [ ] In bằng `HP-KT-A3.ctb`, xem ảnh từng tờ bằng mắt.
 
 ## Báo anh

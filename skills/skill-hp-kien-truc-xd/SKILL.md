@@ -22,7 +22,7 @@ Ngày viết: 22/12/2026. Quy cách đo từ bộ mẫu 79 tờ (KT, Đ, N) đ�
 - Chữ Arial Unicode, Annotative; mẫu dùng font TCVN3/VNI nên chỉ học cách đặt chữ, không lấy style.
 
 ## 1. Quy trình
-1. **Nhận hồ sơ:** mặt bằng, chiều cao tầng, danh sách cửa, thiết bị WC, vật liệu sàn, kết cấu (cột, dầm). Hỏi: Layout + Viewport hay in từ Model; khung tên nằm cạnh phải hay cạnh dưới.
+1. **Nhận hồ sơ:** mặt bằng, chiều cao tầng, danh sách cửa, thiết bị WC, vật liệu sàn, kết cấu (cột, dầm). Trình bày: mặc định **cả Model và Layout** (mục 3), không hỏi lại. Hỏi: khung tên nằm cạnh phải hay cạnh dưới.
 2. **Chốt danh mục tờ** theo mục 2, bỏ tờ không có, báo anh duyệt.
 3. **Vẽ mặt bằng tường xây trước** (trục, cột, tường, lỗ cửa, thang, hộp kỹ thuật). Đây là nền chung: nội thất, cửa, lát nền, chống thấm, điện, nước đều dùng lại, không vẽ lại từng tờ.
 4. **Mặt cắt, mặt đứng** dóng từ mặt bằng; cao độ khớp kết cấu.
@@ -53,6 +53,7 @@ Ngày viết: 22/12/2026. Quy cách đo từ bộ mẫu 79 tờ (KT, Đ, N) đ�
 - Vòng trục ở **cả bốn phía** mặt bằng. Dim ngoài: chi tiết → trục → tổng.
 - Tường xây: tường hatch gạch, cột tô đặc. Nội thất: nét mảnh, không dim đồ.
 - Vùng khung tên để trống: khung cạnh phải chừa 350–420 mm (file mẫu 1/50 của anh); khung cạnh dưới chừa 41 mm dưới cùng (kiểu bộ mẫu này).
+- **Cả Model và Layout:** mỗi tờ một vùng in A3 trong Model, Layout nhìn vào chính vùng đó; chi tiết khác tỷ lệ đặt vùng in riêng cùng số tờ. Cách làm và 3 lệnh `HPVUNG`, `HPVUNGLAY`, `HPVUNGIN`: `skill_shop_drawing_chung` mục 4.
 - Layer theo `11-Chuan-HP`, không mang layer của mẫu sang.
 
 ## 4. Skill liên quan

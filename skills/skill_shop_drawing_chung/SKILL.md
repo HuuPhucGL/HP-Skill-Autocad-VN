@@ -69,6 +69,22 @@ Tên mẫu hatch/nét là mẫu có sẵn trong AutoCAD; tỷ lệ hatch chỉnh
 - Chữ có dấu trong .scr: mã hóa `\U+XXXX`, lưu .scr dạng ASCII. Chạy accoreconsole có giới hạn thời gian (WaitForExit) để không treo khi script sai câu trả lời.
 - Kích thước trong file mẫu Annotative: hình tỷ lệ khác (1/5) bị chữ dim to — đổi tỷ lệ chú thích hoặc ghi chữ thường.
 
+### Trình bày cả Model và Layout (mặc định của anh Phúc từ 23/12/2026, không hỏi lại)
+- **Một hình gốc, hai cách in.** Hình vẽ 1:1 trong Model đúng một lần. Mỗi tờ có một **vùng in A3** trong Model (rộng 420 x tỷ lệ, cao 297 x tỷ lệ); hình đặt trong vùng in đúng vị trí như trên giấy. Khung nhìn của Layout nhìn vào chính vùng in đó, nên sửa hình trong Model thì Layout đổi theo.
+- Đường bao vùng in nằm trên layer `DefPoints` (không in ra giấy), chỉ để định vị, **không phải khung tên**. Vùng khung tên để trống ở cả hai nơi.
+- **Tờ có nhiều tỷ lệ:** mỗi tỷ lệ một vùng in, cùng số tờ, đặt cạnh nhau. Không phóng hình để ép về một tỷ lệ. In từ Model bằng tay thì mỗi vùng ra một trang; script `khung_ve.py` tự chồng các trang đó thành một tờ hoàn chỉnh.
+- Trước khi in từ Model phải đặt tỷ lệ chú thích (`CANNOSCALE`) bằng tỷ lệ vùng in, nếu không chữ và kích thước Annotative ra sai cỡ.
+- Vẽ bằng script: `skill-hp-ket-cau-xd/scripts/khung_ve.py`, hàm `xuat()` tự ra PDF từ Layout và từ Model.
+- Vẽ tay: `APPLOAD` file `scripts/hp_model_layout.lsp`, có 3 lệnh:
+
+| Lệnh | Công dụng |
+|---|---|
+| `HPVUNG` | Đặt vùng in trong Model: nhập số tờ, tỷ lệ, bấm góc dưới trái |
+| `HPVUNGLAY` | Sinh Layout có khung nhìn khóa tỷ lệ từ các vùng in; Layout đã có thì bỏ qua |
+| `HPVUNGIN` | In mọi vùng in trong Model ra PDF A3, đặt cạnh file .dwg |
+
+- Kiểm: in cả hai cách rồi so từng tờ; phải trùng hình, cỡ chữ, tỷ lệ. Đã thử ngầm trên AutoCAD 2023 với 11 tờ kết cấu số liệu giả định; chưa thử trên AutoCAD có giao diện.
+
 ## 5. Kiểm chứng
 - In thử Layout bằng `-PLOT` (hàm `hp-in-thu` trong `skill_shop_nhom_kinh/scripts/in_thu_layout.lsp`), render PNG bằng pymupdf rồi tự xem. Lệnh `plot_pdf` của MCP chỉ in Model, không dùng để kiểm Layout.
 - Soát theo `references/checklist.md`. Báo cáo: đã vẽ gì, số liệu nào là GIẢ ĐỊNH, mục nào cần anh xác nhận, file chưa lưu.

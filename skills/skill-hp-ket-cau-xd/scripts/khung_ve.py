@@ -3,12 +3,15 @@
 Cong dung : sinh file .scr, ve 1:1 trong Model tu file mau HP (.dwt), chu va kich thuoc Annotative,
             dan Layout A3 + viewport khoa ty le, in PDF. KHONG ve khung ten, KHONG dung block GH.A3.
 Cach dung : xem hinh_ket_cau.py va ve_thu.py. Goi tu PowerShell (Bash lam hong tham so /i /s).
-Ngay viet : 17/12/2026"""
+In model  : moi to co them VUNG IN trong Model (khung khong in, layer DefPoints, xdata HP_TO), hinh nam dung vi tri
+            nhu tren giay. In tu Model ra cung ket qua voi in tu Layout; to co nhieu ty le thi moi ty le 1 vung in,
+            xuat() tu chong cac lop thanh 1 trang PDF. Sua hinh trong Model thi Layout doi theo (chi co 1 hinh goc).
+Ngay viet : 17/12/2026. Sua: 23/12/2026 (trinh bay ca Model va Layout)"""
 import math, os, shutil, subprocess
 from PIL import ImageFont
 
 ACC = r"C:\Program Files\Autodesk\AutoCAD 2023\accoreconsole.exe"
-DWT = r"D:\ONLINE BUSINESS\DỰ ÁN TOOLS AUTOCAD\LISP CAD PHỤC VỤ SKILL KIẾN TRÚC\11-Chuan-HP\261208 - Mau HP A3 150.dwt"
+DWT = os.environ.get("HP_DWT") or r"D:\ONLINE BUSINESS\DỰ ÁN TOOLS AUTOCAD\LISP CAD PHỤC VỤ SKILL KIẾN TRÚC\11-Chuan-HP\261208 - Mau HP A3 150.dwt"   # may khac: dat bien moi truong HP_DWT = duong dan file mau .dwt
 # vai tro -> layer chuan HP (tuong ung layer trong ban mau: xem references/quy_cach_mau.md muc 3)
 LOP = {"thep": "1 - Thep chu HP", "dai": "1 - Thep dai HP", "btong": "1 - Net thay HP", "manh": "1 - Net manh HP",
        "khuat": "1 - Net khuat HP", "truc": "2 - Truc HP", "dim": "1 - Dim HP", "chu": "2 - Text-ghichu HP",
@@ -28,7 +31,7 @@ def rong(s, h, dam=False):         # be rong thuc cua chu Arial (mm giay), do ba
 
 
 class BanVe:
-    """1 file .dwg gom nhieu to; moi to nhieu hinh, moi hinh 1 ty le rieng, dat cach xa nhau trong Model."""
+    """1 file .dwg gom nhieu to; moi to nhieu hinh, moi hinh 1 ty le rieng; hinh cung to cung ty le nam chung 1 vung in trong Model."""
     def __init__(self):
         self.o = []; self.to_ = []; self.h = None; self.x_ke = 0.0
         o = self.o.append
@@ -47,13 +50,16 @@ class BanVe:
 
     # ---- to va hinh ----
     def to(self, so, ten):         # so = "KC-05"; ten = ten ban ve (ghi goc duoi phai vung ve, nhu ban mau)
-        self.to_.append(dict(so=so, ten=ten, hinh=[])); return self
+        self.to_.append(dict(so=so, ten=ten, hinh=[], vung={})); return self
 
     def hinh(self, ten, tl, giay, goc=(0, 0)):
         """ten: ten hinh (None = khong ghi). tl: mau so ty le. giay=(x1,y1,x2,y2) mm tren A3. goc: diem Model cua hinh nam o TAM khung nhin."""
         x1, y1, x2, y2 = giay; w, c = (x2 - x1) * tl, (y2 - y1) * tl
-        ox = self.x_ke + w / 2; self.x_ke += w + 4000
-        self.h = dict(ten=ten, s=tl, giay=giay, dx=ox - goc[0], dy=-goc[1], tam=(ox, 0.0), goc=goc, w=w, c=c, chu=[], n=0)
+        t = self.to_[-1]
+        if tl not in t["vung"]:                      # vung in A3 cua to nay o ty le nay, xep hang ngang theo thu tu to
+            t["vung"][tl] = self.x_ke; self.x_ke += 420 * tl + max(4000, 40 * tl); self._vung(t, tl)
+        ox, oy = t["vung"][tl] + (x1 + x2) / 2 * tl, (y1 + y2) / 2 * tl
+        self.h = dict(ten=ten, s=tl, giay=giay, dx=ox - goc[0], dy=oy - goc[1], tam=(ox, oy), goc=goc, w=w, c=c, chu=[], n=0)
         self.to_[-1]["hinh"].append(self.h)
         self.o.append('(hp:tl "1:%d")' % tl)
         if ten:
@@ -63,11 +69,24 @@ class BanVe:
             if tl > 1: self.chu(goc[0], yt - 5.5 * tl, "TL: 1/%d" % tl, 2.0, "G")
         return self
 
+    def _vung(self, t, tl):
+        """ve vung in A3 (khong in ra giay) + ten to o ty le dau tien, dung vi tri nhu tren Layout"""
+        x, o = t["vung"][tl], self.o.append; o('(hp:tl "1:%d")' % tl)
+        d = " ".join("(10 %.3f %.3f)" % (x + a * tl, b * tl) for a, b in ((0, 0), (420, 0), (420, 297), (0, 297)))
+        o('(regapp "HP_TO")(entmake \'((0 . "LWPOLYLINE") (100 . "AcDbEntity") (8 . "%s") (100 . "AcDbPolyline") (90 . 4) (70 . 1) %s (-3 ("HP_TO" (1000 . "%s") (1000 . "%s") (1070 . %d)))))' % (LOP["vp"], d, u(t["so"]), u(t["ten"]), tl))
+        o('(entmake \'((0 . "TEXT") (8 . "%s") (10 %.3f %.3f 0.0) (40 . %g) (1 . "%s")))' % (LOP["vp"], x, 303 * tl, 8 * tl, u("%s - TL 1/%d" % (t["so"], tl))))
+        if len(t["vung"]) == 1: self._ten_to(t, x, tl)
+
+    def _ten_to(self, t, x=0, k=1):    # ten ban ve lon goc duoi phai; k = 1 tren Layout, = ty le trong Model
+        f = lambda a, b: "%.3f,%.3f" % (x + a * k, b * k); T = t["ten"].upper(); a = VUNG[2] - 4
+        self._l("tieude"); self.o.append('(command "_.-TEXT" "_S" "KC-50" "_J" "_MR" "_non" "%s" 0 "%s")' % (f(a, VUNG[1] + 6), u(T)))
+        self.o.append('(command "_.PLINE" "_non" "%s" "_W" 0 0 "_non" "%s" "")' % (f(a - rong(T, 5.0, True), VUNG[1] + 2), f(a, VUNG[1] + 2)))
+
     def mm(self, v): return v * self.h["s"]          # mm tren giay -> don vi Model
 
     def p(self, q):
         h = self.h; X, Y = q[0] + h["dx"], q[1] + h["dy"]
-        if abs(X - h["tam"][0]) > h["w"] / 2 + 1 or abs(Y) > h["c"] / 2 + 1: h["n"] += 1
+        if abs(X - h["tam"][0]) > h["w"] / 2 + 1 or abs(Y - h["tam"][1]) > h["c"] / 2 + 1: h["n"] += 1
         return '"_non" "%.3f,%.3f"' % (X, Y)
 
     def _l(self, lop): self.o.append('(setvar "CLAYER" "%s")' % LOP[lop])
@@ -174,17 +193,15 @@ class BanVe:
                         if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]: loi.append("%s / %s: chu chong '%s' - '%s'" % (t["so"], h["ten"], a[4][:25], b[4][:25]))
         return loi
 
-    def xuat(self, thu_muc, ten, ctb="HP-KT-A3.ctb", dwt=DWT, in_pdf=True, cho=300):
-        """Ve + luu .dwg + in PDF tung to. Khong ghi de file da co. Tra ve (dwg, [pdf], [loi])."""
+    def xuat(self, thu_muc, ten, ctb="HP-KT-A3.ctb", dwt=DWT, in_pdf=True, cho=300, in_model=True):
+        """Ve + luu .dwg + in PDF tung to tu Layout va tu Model. Khong ghi de file da co. Tra ve (dwg, [pdf], [loi])."""
         loi = self.soat(); os.makedirs(thu_muc, exist_ok=True); tm = os.path.abspath(thu_muc); dwg = os.path.join(tm, ten + ".dwg")
         if os.path.exists(dwg): raise FileExistsError(dwg + " da co - doi ten file moi, khong ghi de")
         lam = os.path.join(os.environ["TEMP"], "hp_kc_%d" % os.getpid()); os.makedirs(lam, exist_ok=True)
-        shutil.copy(dwt, os.path.join(lam, "nen.dwg")); o = list(self.o); q = lam.replace("\\", "/"); pdf = []
+        shutil.copy(dwt, os.path.join(lam, "nen.dwg")); o = list(self.o); q = lam.replace("\\", "/"); pdf = []; pdf_m = []
         for i, t in enumerate(self.to_, 1):
             o.append('(command "_.-LAYOUT" "_N" "%s")(setvar "CTAB" "%s")(command "_.PSPACE")(if (setq ss (ssget "_X" (list (cons 0 "VIEWPORT") (cons 410 "%s") (cons -4 ">") (cons 69 1)))) (command "_.ERASE" ss ""))(command "_.ZOOM" "_W" "_non" "-5,-5" "_non" "425,302")' % ((t["so"],) * 3))   # ca to phai nam trong man hinh, khung nhin ngoai man hinh khong kich hoat duoc
-            o.append('(setvar "CLAYER" "%s")' % LOP["tieude"])
-            b = rong(t["ten"].upper(), 5.0, True); o.append('(command "_.-TEXT" "_S" "KC-50" "_J" "_MR" "_non" "%g,%g" 0 "%s")' % (VUNG[2] - 4, VUNG[1] + 6, u(t["ten"].upper())))
-            o.append('(command "_.PLINE" "_non" "%g,%g" "_W" 0 0 "_non" "%g,%g" "")' % (VUNG[2] - 4 - b, VUNG[1] + 2, VUNG[2] - 4, VUNG[1] + 2))
+            giu, self.o = self.o, o; self._ten_to(t); self.o = giu
             for h in t["hinh"]:
                 x1, y1, x2, y2 = h["giay"]; o.append('(setvar "CLAYER" "%s")(command "_.MVIEW" "_non" "%g,%g" "_non" "%g,%g")(setq hp:v (entlast))' % (LOP["vp"], x1, y1, x2, y2))
                 o.append('(command "_.MSPACE")(setvar "CVPORT" (cdr (assoc 69 (entget hp:v))))(setvar "CANNOSCALE" "1:%d")(command "_.ZOOM" "_C" "_non" "%.3f,%.3f" "1/%dxp")(command "_.PSPACE")(command "_.MVIEW" "_L" "_ON" hp:v "")' % (h["s"], h["tam"][0], h["tam"][1], h["s"]))
@@ -194,7 +211,14 @@ class BanVe:
             for t in self.to_:
                 pdf.append(os.path.join(tm, "%s - %s.pdf" % (ten, t["so"])))
                 o += ["-PLOT", "Y", t["so"], "DWG To PDF.pc3", "ISO_full_bleed_A3_(420.00_x_297.00_MM)", "M", "L", "N", "L", "1:1", "0,0", "Y", ctb, "Y", "N", "N", "N", '"%s/%s.pdf"' % (q, t["so"]), "Y", "Y"]
-            o.append('(command "_.QSAVE")')
+        if in_model:
+            o.append('(setvar "CTAB" "Model")(command "_.UCS" "_W")(command "_.PLAN" "_W")(setvar "ANNOALLVISIBLE" 0)')
+            for t in self.to_:
+                for tl, x in t["vung"].items():
+                    o += ['(setvar "CANNOSCALE" "1:%d")' % tl, "-PLOT", "Y", "Model", "DWG To PDF.pc3", "ISO_full_bleed_A3_(420.00_x_297.00_MM)", "M", "L", "N", "W", "%.3f,0" % x, "%.3f,%d" % (x + 420 * tl, 297 * tl),
+                          "1=%d" % tl, "0,0", "Y", ctb, "Y", "A", '"%s/M_%s_%d.pdf"' % (q, t["so"], tl), "N", "Y"]
+            o.append('(setvar "CTAB" "%s")' % self.to_[0]["so"])
+        if in_pdf or in_model: o.append('(command "_.QSAVE")')
         o += ["QUIT", "Y"]
         scr = os.path.join(lam, "ve.scr"); open(scr, "w", encoding="ascii").write("\n".join(o) + "\n")
         with open(os.path.join(lam, "ve.log"), "wb") as f:
@@ -205,8 +229,21 @@ class BanVe:
         loi += ["AutoCAD: " + x.strip() for x in nk if any(k in x for k in ("; error", "Invalid", "Unknown command", "*Cancel*", "bad argument"))][:15]
         if not os.path.exists(os.path.join(lam, "ra.dwg")): return None, [], loi + ["Khong luu duoc dwg, xem " + os.path.join(lam, "ve.log")]
         shutil.copy(os.path.join(lam, "ra.dwg"), dwg)
+        for t in self.to_ if in_model else []:      # chong cac lop ty le cua 1 to thanh 1 trang
+            lop = [os.path.join(lam, "M_%s_%d.pdf" % (t["so"], tl)) for tl in t["vung"]]; thieu = [g for g in lop if not os.path.exists(g)]
+            if thieu: loi.append("Khong in duoc tu Model %s (%d vung)" % (t["so"], len(thieu))); continue
+            d = os.path.join(tm, "%s - Model - %s.pdf" % (ten, t["so"])); self._chong(lop, d); pdf_m.append(d)
         for t, d in zip(self.to_, pdf):
             g = os.path.join(lam, t["so"] + ".pdf")
             if os.path.exists(g): shutil.copy(g, d)
             else: loi.append("Khong in duoc " + t["so"])
-        return dwg, pdf, loi
+        return dwg, pdf + pdf_m, loi
+
+    @staticmethod
+    def _chong(lop, dich):
+        if len(lop) == 1: shutil.copy(lop[0], dich); return
+        import pymupdf
+        ra = pymupdf.open(lop[0])
+        for g in lop[1:]:
+            with pymupdf.open(g) as n: ra[0].show_pdf_page(ra[0].rect, n, 0)
+        ra.save(dich, garbage=3, deflate=True); ra.close()

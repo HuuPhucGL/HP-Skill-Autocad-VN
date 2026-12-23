@@ -26,7 +26,7 @@ Ngày viết: 17/12/2026. Nguồn quy cách: `D:\ONLINE BUSINESS\DỰ ÁN TOOLS 
 - Không đăng bản vẽ, file mẫu, CTB lên mạng.
 
 ## 1. Quy trình
-1. **Nhận hồ sơ:** bản kiến trúc + kết quả tính kết cấu. Rà theo `so_lieu_dau_vao.md`, hỏi gộp một lần phần thiếu và câu trình bày (Layout hay Model).
+1. **Nhận hồ sơ:** bản kiến trúc + kết quả tính kết cấu. Rà theo `so_lieu_dau_vao.md`, hỏi gộp một lần phần thiếu. Trình bày mặc định **cả Model và Layout**, không hỏi lại.
 2. **Lập danh mục tờ** (mục 2), báo anh duyệt. Việc lớn: kiểm tra Antigravity theo CLAUDE.md, giao phần nhập dữ liệu lặp, tự kiểm lại.
 3. **Lập bảng thông số** mỗi cấu kiện kèm nguồn (file, trang). Trục, cao độ lấy từ kiến trúc, đọc trên bản sao.
 4. **Viết file vẽ của dự án** `ve_<du an>.py` trong thư mục dự án, gọi các hàm ở mục 3. Không sửa script của skill cho riêng một dự án.
@@ -66,6 +66,8 @@ mat_bang(b, "MẶT BẰNG MÓNG", 75, (20, 30, 350, 285), {...})      # mẫu d�
 dwg, pdf, loi = b.xuat(r"<dự án>\02-Ban ve CAD", "261217 - Ten - Dia chi")
 ```
 - Vẽ 1:1 trong Model từ file mẫu `11-Chuan-HP/261208 - Mau HP A3 150.dwt`; chữ, dim Annotative Arial; mỗi hình một viewport khóa tỷ lệ; in bằng `HP-KT-A3.ctb`.
+- **Cả Model và Layout:** `xuat()` ra `<tên> - KC-xx.pdf` (in Layout) và `<tên> - Model - KC-xx.pdf` (in Model), hai bản phải giống nhau. Trong Model mỗi tờ, mỗi tỷ lệ là một vùng in A3 không in ra giấy; ghi chú, bảng vẽ ở tỷ lệ 1:1 cũng là một vùng riêng. Chỉ cần Layout: `in_model=False`. In lại bằng tay: lệnh `HPVUNGIN` (`skill_shop_drawing_chung/scripts/hp_model_layout.lsp`).
+- Máy khác: đặt biến môi trường `HP_DWT` trỏ tới file mẫu `.dwt` của mình; chồng tờ nhiều tỷ lệ cần `pip install pymupdf`.
 - Đã duyệt (anh Phúc, 18/12/2026): mặt bằng 1/50, không vừa A3 thì 1/75; màu, nét layer theo file `.dwt` (không theo `Bang layer chuan HP.csv`).
 - `loi` gồm: chữ chồng, hình tràn khung nhìn, khung chồng nhau, lỗi AutoCAD. Rỗng **chưa có nghĩa là đúng**: vẫn phải xem ảnh (máy không bắt được chữ đè nét).
 - Hình chưa có hàm: dùng `b.net, b.cn, b.tron, b.cham, b.to_mau, b.ghi_thep, b.dim, b.cao_do, b.truc, b.ky_hieu_cat, b.ngat`.
