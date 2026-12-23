@@ -9,6 +9,7 @@ Ngày viết: 17/12/2026. Nguồn quy cách: `D:\ONLINE BUSINESS\DỰ ÁN TOOLS 
 
 | Cần gì | Đọc file |
 |---|---|
+| **Công trình công cộng, nhiều khối**: kết cấu khung BTCT nhiều tầng, móng cọc ép | `references/ho_so_mau_cong_cong.md` |
 | Quy cách rút từ mẫu: tờ, tỷ lệ, layer, chữ, cách vẽ từng cấu kiện, lỗi của mẫu | `references/quy_cach_mau.md` |
 | Mẫu 2: **móng băng**, thép sàn 2 lớp, dầm dài cắt đoạn, lanh tô, thang, **bảng thống kê thép**, khung ghi chú chung, block HP-LIB | `references/quy_cach_mau_2.md` |
 | Số liệu phải hỏi trước khi vẽ | `references/so_lieu_dau_vao.md` |

@@ -13,7 +13,7 @@ File `HP-LIB-MT-MauTrienKhai.dwg` (271 block) chỉ có trên máy anh Phúc, **
 
 ## Đơn vị block (bắt buộc)
 - Từ 22/12/2026 mọi block trong 10 file HP-LIB mang đơn vị **mm**: chèn vào bản vẽ mm với tỷ lệ 1 là đúng, không bị nhân 25,4. Bản vẽ đích phải có `INSUNITS = 4`.
-- **Bộ `TONKIN` (267 block) vẽ theo cm**: chèn tỷ lệ **10**. Vài ký hiệu cây, sofa, công nhân trong tên có kích thước rất nhỏ (vd `15x23`) cũng không phải cỡ thật: so kích thước trong tên block với đồ thật rồi mới chèn.
+- **Bộ `TONKIN` (267 block)**: từ 23/12/2026 đã phóng về mm thật, chèn tỷ lệ **1**. Hai số cuối tên block là kích thước mm; mã giữa tên (vd `160X70`) là mã cm của hãng. Bản vẽ cũ đã chèn bộ này với tỷ lệ 10 thì giữ nguyên, **không** nạp đè định nghĩa mới (sẽ to gấp 10). Khoảng 53 block khác có kích thước trong tên rất nhỏ (cây, người, sofa) chưa rõ cỡ thật: so với đồ thật trước khi chèn.
 - Bản vẽ cũ đã chèn block trước ngày trên vẫn giữ tỷ lệ cũ, không tự đổi. File cũ đã có định nghĩa trùng tên thì AutoCAD dùng định nghĩa có sẵn trong file: kiểm lại kích thước sau khi chèn.
 - Thêm block mới vào thư viện: mã 70 của BLOCK_RECORD phải là 4 (mm), rồi chèn thử vào file trống và kiểm tỷ lệ X = 1. Đổi mã này chỉ đổi nhãn đơn vị, không đổi hình; block vẽ bằng cm, m, inch thì phải phóng hình.
 

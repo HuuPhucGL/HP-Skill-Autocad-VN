@@ -9,6 +9,7 @@ Ngày viết: 22/12/2026. Quy cách đo từ bộ mẫu 79 tờ (KT, Đ, N) đ�
 
 | Cần gì | Đọc file |
 |---|---|
+| **Công trình công cộng, nhiều khối**: kiến trúc công trình công cộng nhiều tầng | `references/ho_so_mau_cong_cong.md` |
 | Danh mục tờ, tỷ lệ, chữ, dim, cách vẽ từng loại tờ | `references/quy_cach_mau.md` |
 | Tên block cần gọi cho từng việc | `references/block_thu_vien.md` |
 | Lỗi của bộ mẫu không được lặp lại, danh sách tự kiểm | `references/tu_kiem.md` |

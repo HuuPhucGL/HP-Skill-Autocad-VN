@@ -20,7 +20,7 @@
 - [ ] Mỗi cửa trên mặt bằng có chi tiết; số lượng trong bảng = đếm trên mặt bằng.
 - [ ] WC, ban công, sân thượng: cốt thấp hơn sàn, có i% và phễu thu; khớp tờ chống thấm.
 - [ ] Mã cấu tạo sàn trên mặt cắt có trong tờ cấu tạo vật liệu.
-- [ ] Block chèn đúng cỡ thật (bản vẽ `INSUNITS = 4`; bộ TONKIN tỷ lệ 10).
+- [ ] Block chèn đúng cỡ thật (bản vẽ `INSUNITS = 4`; mọi block thư viện chèn tỷ lệ 1, riêng ký hiệu theo mm giấy nhân mẫu số tỷ lệ).
 - [ ] Không còn block khung tên mẫu; vùng khung tên trống.
 - [ ] Không còn font TCVN3/VNI/SHX, tên khách, tên công ty của file mẫu.
 - [ ] In bằng file CTB của anh, xem ảnh từng tờ: chữ không đè nét, không tràn khung.

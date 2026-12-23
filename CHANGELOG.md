@@ -1,5 +1,14 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.9 (23/12/2026)
+
+- **26 skill thêm `references/ho_so_mau_cong_cong.md`**, rút từ một bộ hồ sơ thiết kế thi công công trình công cộng nhiều khối:
+  thứ tự tờ, chi tiết phải có, cách ghi chú, lỗi cần tránh, danh sách tự kiểm cho kiến trúc, kết cấu, PCCC, chống sét,
+  điện, điện nhẹ, trạm biến áp, cấp thoát nước, hạ tầng, san nền, sân vườn. Số liệu trong đó chỉ để tham khảo cách thể hiện.
+- `skill_shop_drawing_chung`: cách chia file công trình nhiều khối và bảng soát chéo toàn hồ sơ.
+- `skill-hp-kien-truc-xd`: bộ block TONKIN đã về mm, chèn tỷ lệ 1.
+- Không kèm bản vẽ, tên dự án hay thông tin đơn vị của hồ sơ mẫu.
+
 ## 1.0.0-hp.8 (22/12/2026)
 
 - `skill-hp-kien-truc-xd`, `skill-hp-ket-cau-xd`: thêm quy tắc đơn vị block (mã 70 của BLOCK_RECORD phải là mm, nếu không

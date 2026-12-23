@@ -26,6 +26,8 @@ Ngày viết: 10/12/2026. Ngành: Kiến trúc chi tiết. Trạng thái: **đã
 - Chưa có mẫu duyệt → vẽ dạng sơ đồ, ghi rõ "CHƯA CÓ MẪU DUYỆT" trên bản vẽ.
 
 - Quy ước trình bày học từ bộ hồ sơ TKTC thật (tỷ lệ, chữ, kích thước, hatch, thứ tự tờ theo bộ môn): `skill_shop_drawing_chung/references/quy_uoc_bo_mau_tktc.md`. Đọc trước khi dàn trang để bản vẽ ra giống hồ sơ thực tế.
+- **Cửa công trình công cộng**: thứ tự tờ, chi tiết phải có, lỗi cần tránh, tự kiểm, rút từ hồ sơ thi công đã thẩm tra: `references/ho_so_mau_cong_cong.md`. Đọc khi làm công trình nhiều khối, nhiều tầng.
+
 ## 3. Quy trình vẽ
 | Bước | Hình / nội dung | Tỷ lệ in | Layer đề xuất |
 |---|---|---|---|
