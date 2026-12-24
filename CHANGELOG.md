@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 1.0.0-hp.11 (24/12/2026)
+
+- **`hp-kct-nha-xuong` thêm lệnh `KCTCHEN.lsp`** (chỉ nạp đúng chi tiết cần chèn, luôn tỷ lệ 1:1) và bộ cài `cai_dat.ps1`.
+  Gói thư viện chi tiết nhận riêng, không kèm.
+- Thêm kinh nghiệm từ bộ vẽ thử 6 tờ A2 và cách kiểm thư viện block.
+
 ## 1.0.0-hp.10 (23/12/2026)
 
 - **Trình bày cả Model và Layout từ một hình gốc:** mỗi tờ có vùng in A3 trong Model, Layout nhìn vào chính vùng đó.

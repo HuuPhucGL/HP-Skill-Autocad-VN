@@ -33,7 +33,7 @@ Chi tiết: [quy định riêng](skills/hp-quy-trinh-ho-so/references/quy-dinh-r
 | `skill-hp-kien-truc-xd` | Trọn bộ kiến trúc nhà phố theo bộ mẫu TKKT: danh mục tờ, tỷ lệ, chữ, dim, cách vẽ từng loại tờ, danh mục block, danh sách tự kiểm (bản vẽ mẫu và thư viện block không kèm) |
 | `hp-ket-cau` | Móng, dầm sàn, chi tiết thép, bảng thống kê thép |
 | `skill-hp-ket-cau-xd` | Hồ sơ kết cấu BTCT nhà phố theo bản vẽ kết cấu mẫu: móng, cọc, đài, giằng, cột, dầm, sàn, hố thang máy, bể phốt, thang bộ, lanh tô, thép sàn; thêm mẫu móng băng + thống kê thép; vẽ ngầm bằng accoreconsole, A3, đã vẽ thử 11 tờ |
-| `hp-kct-nha-xuong` | Hồ sơ kết cấu thép + bao che nhà xưởng: danh mục tờ song ngữ, đánh số, layer, A2, cách gọi chi tiết từ thư viện block KCT (thư viện là tài liệu riêng, không kèm) |
+| `hp-kct-nha-xuong` | Hồ sơ kết cấu thép + bao che nhà xưởng: danh mục tờ song ngữ, đánh số, layer, A2, cách gọi chi tiết từ thư viện block KCT (kèm lệnh KCTCHEN và bộ cài; gói thư viện nhận riêng) |
 | `hp-co-dien` | Điện nước, sơ đồ nguyên lý, bảng ký hiệu |
 | `hp-bo-cuc-to-giay` | Lưới ô trong Model, Layout A3, Viewport nhiều tỷ lệ |
 | `hp-soat-ban-ve` | Soát tự động, bằng mắt và kỹ thuật |
